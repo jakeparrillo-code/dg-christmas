@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Downers Grove Wants for Christmas...</title>
+  <meta name="description" content="One gift. Zero utility boxes. Pure 60515 civic pride. Tap to unwrap." />
+
+  <!-- Open Graph / iMessage & SMS Link Preview (Spoiler-Free Wrapped Box) -->
+  <meta property="og:title" content="All Downers Grove Wants for Christmas..." />
+  <meta property="og:description" content="To: 60515 • From: North Main Street. Tap to open the package." />
+  <meta property="og:image" content="https://alldownerswantsforchristmas.com/og-gift.jpg" />
+  <meta property="og:url" content="https://alldownerswantsforchristmas.com/" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://alldownerswantsforchristmas.com/" />
+
+  <!-- Favicon: Purple Gift Box with Gold Ribbon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234B2E83'/%3E%3Crect x='43' y='0' width='14' height='100' fill='%23E5A900'/%3E%3Crect x='0' y='43' width='100' height='14' fill='%23E5A900'/%3E%3Ccircle cx='50' cy='50' r='12' fill='%23FFF9E6' stroke='%23E5A900' stroke-width='4'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,500;0,9..40,700;0,9..40,800;1,9..40,700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #F7F4ED;
+      --card: #FFFFFF;
+      --purple: #4B2E83;
+      --purple-dark: #331D5E;
+      --purple-light: #EDE7F6;
+      --purple-tint: #F5F1FB;
+      --gold: #E5A900;
+      --gold-light: #FFF8E1;
+      --ink: #111111;
+      --muted: #5A5650;
+      --border: #111111;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><g fill="%234B2E83" fill-opacity="0.045"><rect x="30" y="10" width="4" height="4"/><rect x="30" y="22" width="4" height="4"/><rect x="30" y="38" width="4" height="4"/><rect x="30" y="50" width="4" height="4"/><rect x="10" y="30" width="4" height="4"/><rect x="22" y="30" width="4" height="4"/><rect x="38" y="30" width="4" height="4"/><rect x="50" y="30" width="4" height="4"/><rect x="18" y="18" width="4" height="4"/><rect x="42" y="18" width="4" height="4"/><rect x="18" y="42" width="4" height="4"/><rect x="42" y="42" width="4" height="4"/></g></svg>');
+      background-size: 64px 64px;
+      color: var(--ink);
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 16px 28px;
+      text-align: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Snow & Confetti Layers */
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0.85;
+    }
+
+    #confettiLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 999;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -20px;
+      will-change: transform, opacity;
+      animation: confettiDrop var(--dur, 2.2s) cubic-bezier(0.22, 0.85, 0.36, 1) forwards;
+    }
+
+    @keyframes confettiDrop {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(0.9); opacity: 1; }
+      80% { opacity: 1; }
+      100% { transform: translate3d(var(--drift, 40px), 105vh, 0) rotate(var(--spin, 540deg)) scale(1); opacity: 0; }
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 520px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .stage-card {
+      width: 100%;
+      background: var(--card);
+      border: 2.5px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 20px 26px;
+      box-shadow: 5px 5px 0 var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Purple Knit Sweater Top Trim */
+    .sweater-trim {
+      height: 12px;
+      width: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="30" height="12" viewBox="0 0 30 12"><path d="M0 6 L5 1 L10 6 L15 1 L20 6 L25 1 L30 6" fill="none" stroke="%234B2E83" stroke-width="2"/><circle cx="5" cy="8" r="1.5" fill="%23E5A900"/><circle cx="15" cy="8" r="1.5" fill="%23E5A900"/><circle cx="25" cy="8" r="1.5" fill="%23E5A900"/><rect x="0" y="0" width="30" height="2" fill="%234B2E83"/></svg>');
+      background-size: 30px 12px;
+    }
+
+    .zip-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--purple);
+      background: var(--purple-tint);
+      border: 1.5px dashed var(--purple);
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin-top: 4px;
+      margin-bottom: 16px;
+    }
+
+    /* STAGE 1: WRAPPED GIFT BOX */
+    .gift-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 4px 0 18px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .gift-box-wrap {
+      position: relative;
+      width: 210px;
+      height: 205px;
+      transition: transform 0.2s ease;
+    }
+
+    .gift-stage:hover .gift-box-wrap {
+      animation: giftWiggle 0.55s ease-in-out infinite;
+    }
+
+    .gift-box-wrap.unwrapping {
+      animation: giftPopOpen 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes giftWiggle {
+      0%, 100% { transform: rotate(0deg) scale(1.02); }
+      25% { transform: rotate(-3deg) scale(1.03); }
+      75% { transform: rotate(3deg) scale(1.03); }
+    }
+
+    @keyframes giftPopOpen {
+      0% { transform: scale(1); opacity: 1; }
+      45% { transform: scale(1.16) rotate(-2deg); opacity: 1; }
+      100% { transform: scale(0.4) translateY(-30px); opacity: 0; }
+    }
+
+    .gift-tag {
+      position: absolute;
+      right: -12px;
+      bottom: 24px;
+      background: #FFFDF7;
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      text-align: left;
+      box-shadow: 2px 2px 0 var(--border);
+      transform: rotate(6deg);
+      font-size: 11px;
+      line-height: 1.3;
+    }
+
+    .gift-tag strong {
+      display: block;
+      color: var(--purple);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .gift-tag span {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* STAGE 2: UNWRAPPED STATUE REVEAL */
+    .reveal-stage {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .reveal-stage.active {
+      display: flex;
+      animation: statueReveal 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    @keyframes statueReveal {
+      0% { opacity: 0; transform: scale(0.75) translateY(16px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .statue-frame {
+      width: 100%;
+      max-width: 280px;
+      border-radius: 12px;
+      border: 2.5px solid var(--purple);
+      background: linear-gradient(180deg, var(--purple-tint) 0%, #FFFFFF 100%);
+      padding: 12px 12px 0;
+      margin-bottom: 16px;
+      box-shadow: 3px 3px 0 var(--gold);
+      overflow: hidden;
+    }
+
+    .statue-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px 8px 0 0;
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 6vw, 2.55rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .subhead {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--muted);
+      max-width: 380px;
+      margin: 0 auto 20px;
+    }
+
+    /* Primary Action Button ("Open the Package" / "Why?") */
+    .primary-btn {
+      background-color: var(--purple);
+      color: #FFFFFF;
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 14px 30px;
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--border);
+      transition: transform 0.1s ease, background-color 0.15s ease, box-shadow 0.1s ease;
+    }
+
+    .primary-btn:hover {
+      background-color: var(--purple-dark);
+    }
+
+    .primary-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--border);
+    }
+
+    /* Reason Quote Box (Alma Otter style) */
+    .why-box {
+      width: 100%;
+      margin-top: 18px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .why-box.active {
+      display: flex;
+      animation: fadeSlide 0.25s ease forwards;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .why-text {
+      width: 100%;
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--ink);
+      background-color: var(--purple-tint);
+      border: 1.5px solid var(--purple);
+      border-left: 5px solid var(--gold);
+      padding: 13px 15px;
+      border-radius: 8px;
+      text-align: left;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .share-btn {
+      background-color: var(--gold-light);
+      color: var(--ink);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 2px 2px 0 var(--border);
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .share-btn:hover {
+      background-color: var(--gold);
+    }
+
+    .share-btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--border);
+    }
+
+    .official-link-btn {
+      background-color: #FFFFFF;
+      color: var(--purple);
+      border: 2px solid var(--purple);
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 13.5px;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .official-link-btn:hover {
+      background-color: var(--purple);
+      color: #FFFFFF;
+    }
+
+    .standing-note {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--purple);
+      margin-top: 16px;
+    }
+
+    footer {
+      width: 100%;
+      max-width: 480px;
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .footer-promo {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .footer-disclaimer {
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--purple);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1.5px solid var(--gold);
+    }
+
+    footer a:hover {
+      color: var(--ink);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+  <div id="confettiLayer" aria-hidden="true"></div>
+
+  <main>
+    <div class="stage-card">
+      <div class="sweater-trim"></div>
+
+      <!-- STAGE 1: WRAPPED GIFT -->
+      <div id="wrappedView">
+        <div class="zip-pill">Special Delivery • 60515</div>
+
+        <div class="gift-stage" id="giftTrigger" role="button" tabindex="0" aria-label="Open the Christmas package">
+          <div class="gift-box-wrap" id="giftBoxWrap">
+            <svg viewBox="0 0 220 210" width="210" height="205" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Shadow -->
+              <ellipse cx="110" cy="196" rx="76" ry="9" fill="#111111" fill-opacity="0.12" />
+              <!-- Box Base -->
+              <rect x="34" y="76" width="152" height="114" rx="10" fill="#4B2E83" stroke="#111111" stroke-width="4" />
+              <!-- Subtle Knit Pattern Dots on Box -->
+              <circle cx="56" cy="105" r="2.5" fill="#7E57C2" />
+              <circle cx="56" cy="135" r="2.5" fill="#7E57C2" />
+              <circle cx="56" cy="165" r="2.5" fill="#7E57C2" />
+              <circle cx="164" cy="105" r="2.5" fill="#7E57C2" />
+              <circle cx="164" cy="135" r="2.5" fill="#7E57C2" />
+              <circle cx="164" cy="165" r="2.5" fill="#7E57C2" />
+              <!-- Vertical Gold Ribbon -->
+              <rect x="96" y="76" width="28" height="114" fill="#E5A900" stroke="#111111" stroke-width="3.5" />
+              <!-- Horizontal Gold Ribbon -->
+              <rect x="34" y="122" width="152" height="24" fill="#E5A900" stroke="#111111" stroke-width="3.5" />
+              <!-- Box Lid -->
+              <rect x="26" y="52" width="168" height="28" rx="7" fill="#5D3A9B" stroke="#111111" stroke-width="4" />
+              <rect x="96" y="52" width="28" height="28" fill="#E5A900" stroke="#111111" stroke-width="3.5" />
+              <!-- Ribbon Bow Loops -->
+              <path d="M110 52 C88 22, 54 24, 62 46 C67 56, 92 54, 110 52 Z" fill="#E5A900" stroke="#111111" stroke-width="4" stroke-linejoin="round" />
+              <path d="M110 52 C132 22, 166 24, 158 46 C153 56, 128 54, 110 52 Z" fill="#E5A900" stroke="#111111" stroke-width="4" stroke-linejoin="round" />
+              <!-- Bow Center Knot -->
+              <rect x="99" y="42" width="22" height="18" rx="6" fill="#FFD54F" stroke="#111111" stroke-width="3.5" />
+            </svg>
+            <div class="gift-tag">
+              <strong>To: Downers Grove</strong>
+              <span>From: North Main St.</span>
+            </div>
+          </div>
+        </div>
+
+        <h1>All Downers Grove Wants for Christmas...</h1>
+        <p class="subhead">One gift. Zero utility boxes. Pure 60515 civic pride.</p>
+        <button type="button" class="primary-btn" id="openGiftBtn">Open the Package</button>
+      </div>
+
+      <!-- STAGE 2: UNWRAPPED REVEAL -->
+      <div class="reveal-stage" id="revealView">
+        <div class="zip-pill">DGN Class of ’71 • North Main Street Station</div>
+
+        <div class="statue-frame">
+          <!-- Upload your statue illustration as macho-statue.png; falls back to crisp bronze SVG if missing -->
+          <img
+            src="macho-statue.png"
+            alt="Bronze statue of Randy Macho Man Savage wearing a cowboy hat, sunglasses, and Santa hat in Downers Grove"
+            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 320 260%22%3E%3Crect width=%22320%22 height=%22260%22 fill=%22%23F5F1FB%22/%3E%3Crect x=%2295%22 y=%22205%22 width=%22130%22 height=%2245%22 rx=%226%22 fill=%22%234B2E83%22 stroke=%22%23111111%22 stroke-width=%223%22/%3E%3Ctext x=%22160%22 y=%22232%22 font-family=%22sans-serif%22 font-size=%2212%22 font-weight=%22800%22 fill=%22%23E5A900%22 text-anchor=%22middle%22%3ERANDY POFFO • DGN ’71%3C/text%3E%3Cpath d=%22M115 205 L122 128 C122 112 138 104 160 104 C182 104 198 112 198 128 L205 205 Z%22 fill=%22%238C6239%22 stroke=%22%23111111%22 stroke-width=%223%22/%3E%3Ccircle cx=%22160%22 cy=%2276%22 r=%2224%22 fill=%22%23A67846%22 stroke=%22%23111111%22 stroke-width=%223%22/%3E%3Crect x=%22141%22 y=%2268%22 width=%2238%22 height=%2211%22 rx=%223%22 fill=%22%23111111%22/%3E%3Cline x1=%22144%22 y1=%2271%22 x2=%22156%22 y2=%2271%22 stroke=%22%23E5A900%22 stroke-width=%222%22/%3E%3Cline x1=%22164%22 y1=%2271%22 x2=%22176%22 y2=%2271%22 stroke=%22%23E5A900%22 stroke-width=%222%22/%3E%3Cpath d=%22M120 56 C135 62 185 62 200 56 L186 38 L134 38 Z%22 fill=%22%238C6239%22 stroke=%22%23111111%22 stroke-width=%223%22/%3E%3Cpath d=%22M142 38 L162 14 L178 38 Z%22 fill=%22%23B42318%22 stroke=%22%23111111%22 stroke-width=%222.5%22/%3E%3Ccircle cx=%22162%22 cy=%2212%22 r=%225%22 fill=%22%23FFFFFF%22 stroke=%22%23111111%22 stroke-width=%222%22/%3E%3C/svg%3E';"
+          />
+        </div>
+
+        <h1>...Is a Bronze Macho Man.</h1>
+        <p class="subhead">Randy Poffo, Downers Grove North Class of ’71. Because the cream always rises to the top of the Christmas tree.</p>
+
+        <button type="button" class="primary-btn" id="whyBtn">Why?</button>
+
+        <div class="why-box" id="whyBox" aria-live="polite">
+          <p class="why-text" id="whyText"></p>
+          <div class="action-row">
+            <a class="share-btn" id="shareBtn" href="sms:?&body=All%20Downers%20Grove%20wants%20for%20Christmas...%20open%20this%3A%20https%3A%2F%2Falldownerswantsforchristmas.com%2F">
+              🎁 Send Gift to Group Chat
+            </a>
+            <a class="official-link-btn" href="https://machomonument.com/" target="_blank" rel="noopener">
+              Back the Statue →
+            </a>
+          </div>
+        </div>
+
+        <p class="standing-note">Peak holiday spirit. Zero bronze representation at Main Street—yet.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p class="footer-promo">
+      A holiday project for <a href="https://machomonument.com/" target="_blank" rel="noopener">Macho Monument Movement</a> in Downers Grove, IL.
+    </p>
+    <p class="footer-disclaimer">
+      Celebrating Downers Grove North alumnus Randy Poffo ("Macho Man" Randy Savage) and the push to bring local legend public art to the North Main Street Train Station.
+    </p>
+  </footer>
+
+  <script>
+    const pageUrl = "https://alldownerswantsforchristmas.com/";
+    const reasons = [
+      "Santa doesn't even come down the chimney in Downers Grove anymore—he just drops gifts at the Main Street station and asks when the Macho Man statue is going up.",
+      "Randy Poffo graduated from Downers Grove North in 1971, which legally makes him the greatest Trojan athlete since the invention of the forward pass.",
+      "Forget the Rockefeller Center tree—nothing says holiday magic like 7 feet of bronze fringe glistening under the Main Street Christmas lights.",
+      "Milwaukee has the Bronze Fonz and Oklahoma has a giant Leg Lamp—Downers Grove deserves a bronze heavyweight champion by the BNSF tracks.",
+      "Eggnog is fine, but the cream always rises to the top.",
+      "Every commuter getting off the 5:18 express from Union Station on Christmas Eve deserves to be greeted by bronze wraparound sunglasses.",
+      "He sees you when you're sleeping, he knows when you're awake, and he knows you haven't backed the North Main Street statue yet.",
+      "If Downers Grove can sustain four pizza places within two blocks of Main Street, it can sustain one bronze icon holding a Slim Jim.",
+      "Hinsdale has historic plaques; Downers Grove has the guy who body-slammed Ricky 'The Dragon' Steamboat.",
+      "He played catcher for the Downers Grove North Trojans before he ever snapped into a Slim Jim—put the man back on home turf for the holidays.",
+      "Rudolph has a shiny nose, but Macho Man has bronze wraparound sunglasses that reflect the Tivoli marquee.",
+      "Putting a bronze Macho Man at the train station is the only Christmas gift that fits every resident in the 60515 zip code.",
+      "Tourists from Naperville will finally have a legitimate reason to get off the Metra in Downers Grove.",
+      "The Ghost of Christmas Past already visited Downers Grove North Class of ’71, and he said put the man in bronze.",
+      "Even the pigeons in downtown Downers Grove know better than to land on his cowboy hat.",
+      "Property values within a three-block radius of Main Street go up 12% the second the sunglasses are cast in bronze.",
+      "Putting a bronze statue by the train tracks is the only zoning proposal in DuPage County that can unite every neighborhood.",
+      "He made a list, he checked it twice, and Naperville still doesn't have a single former Intercontinental Champion."
+    ];
+
+    let deck = [];
+    let lastShown = "";
+
+    const wrappedView = document.getElementById("wrappedView");
+    const revealView = document.getElementById("revealView");
+    const giftBoxWrap = document.getElementById("giftBoxWrap");
+    const openGiftBtn = document.getElementById("openGiftBtn");
+    const giftTrigger = document.getElementById("giftTrigger");
+    const whyBtn = document.getElementById("whyBtn");
+    const whyBox = document.getElementById("whyBox");
+    const whyText = document.getElementById("whyText");
+    const shareBtn = document.getElementById("shareBtn");
+    const confettiLayer = document.getElementById("confettiLayer");
+
+    function randomIndex(max) {
+      if (window.crypto && window.crypto.getRandomValues) {
+        const arr = new Uint32Array(1);
+        window.crypto.getRandomValues(arr);
+        return arr[0] % max;
+      }
+      return Math.floor(Math.random() * max);
+    }
+
+    function buildShuffledDeck() {
+      const copy = [...reasons];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = randomIndex(i + 1);
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      if (copy[copy.length - 1] === lastShown && copy.length > 1) {
+        [copy[0], copy[copy.length - 1]] = [copy[copy.length - 1], copy[0]];
+      }
+      return copy;
+    }
+
+    function launchUnwrapConfetti() {
+      confettiLayer.innerHTML = "";
+      const colors = ["#4B2E83", "#7E57C2", "#E5A900", "#FFD54F", "#111111"];
+      const icons = ["★", "✦", "❄", "🎁"];
+
+      for (let i = 0; i < 65; i++) {
+        const el = document.createElement("div");
+        el.className = "confetti-piece";
+        const left = Math.random() * 100;
+        const drift = (Math.random() - 0.5) * 200;
+        const spin = (Math.random() > 0.5 ? 1 : -1) * (360 + Math.random() * 540);
+        const dur = 1.7 + Math.random() * 1.1;
+        const delay = Math.random() * 0.2;
+
+        el.style.left = `${left}%`;
+        el.style.setProperty("--drift", `${drift.toFixed(0)}px`);
+        el.style.setProperty("--spin", `${spin.toFixed(0)}deg`);
+        el.style.setProperty("--dur", `${dur.toFixed(2)}s`);
+        el.style.animationDelay = `${delay.toFixed(2)}s`;
+
+        if (i % 3 === 0) {
+          el.textContent = icons[i % icons.length];
+          el.style.fontSize = `${15 + Math.random() * 10}px`;
+          el.style.color = colors[i % colors.length];
+          el.style.fontWeight = "800";
+        } else {
+          el.style.width = `${(7 + Math.random() * 6).toFixed(0)}px`;
+          el.style.height = `${(10 + Math.random() * 8).toFixed(0)}px`;
+          el.style.borderRadius = "2px";
+          el.style.backgroundColor = colors[i % colors.length];
+        }
+        confettiLayer.appendChild(el);
+      }
+      setTimeout(() => { confettiLayer.innerHTML = ""; }, 3200);
+    }
+
+    function unwrapGift() {
+      if (giftBoxWrap.classList.contains("unwrapping")) return;
+      giftBoxWrap.classList.add("unwrapping");
+      openGiftBtn.disabled = true;
+      launchUnwrapConfetti();
+
+      setTimeout(() => {
+        wrappedView.classList.add("hidden");
+        revealView.classList.add("active");
+      }, 420);
+    }
+
+    function updateShareLink(reason) {
+      // Keep the SMS preview spoiler-free so recipients still get the wrapped gift surprise
+      const msg = reason
+        ? `All Downers Grove wants for Christmas... open this: ${pageUrl}`
+        : `All Downers Grove wants for Christmas... open this: ${pageUrl}`;
+      shareBtn.href = `sms:?&body=${encodeURIComponent(msg)}`;
+    }
+
+    function nextReason() {
+      if (deck.length === 0) {
+        deck = buildShuffledDeck();
+      }
+      const pick = deck.pop();
+      lastShown = pick;
+      whyText.textContent = pick;
+      whyBox.classList.add("active");
+      whyBtn.textContent = "Why else?";
+      updateShareLink(pick);
+    }
+
+    deck = buildShuffledDeck();
+    openGiftBtn.addEventListener("click", unwrapGift);
+    giftTrigger.addEventListener("click", unwrapGift);
+    giftTrigger.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        unwrapGift();
+      }
+    });
+    whyBtn.addEventListener("click", nextReason);
+
+    // Subtle Purple Snowfall
+    const canvas = document.getElementById("snowCanvas");
+    const ctx = canvas.getContext("2d");
+    let flakes = [];
+
+    function resizeSnow() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeSnow);
+    resizeSnow();
+
+    for (let i = 0; i < 65; i++) {
+      flakes.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.6 + 1.1,
+        vy: Math.random() * 1.1 + 0.5,
+        vx: (Math.random() - 0.5) * 0.4,
+        alpha: Math.random() * 0.5 + 0.35
+      });
+    }
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const f of flakes) {
+        f.y += f.vy;
+        f.x += f.vx;
+        if (f.y > canvas.height + 8) {
+          f.y = -8;
+          f.x = Math.random() * canvas.width;
+        }
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(75, 46, 131, ${f.alpha})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(drawSnow);
+    }
+    drawSnow();
+  </script>
+</body>
+</html>
