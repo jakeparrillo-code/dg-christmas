@@ -273,7 +273,7 @@
       letter-spacing: -0.025em;
       line-height: 1.14;
       color: var(--ink);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .subhead {
@@ -282,19 +282,29 @@
       line-height: 1.5;
       color: var(--muted);
       max-width: 420px;
+      margin: 0 auto 12px;
+    }
+
+    .subhead-cream {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--purple);
+      max-width: 420px;
       margin: 0 auto 20px;
     }
 
-    /* Primary Action Button ("Open the Package" / "Why?") */
+    /* Primary Action Button ("Open the Package" / "Why does Downers Need The Macho Monument?") */
     .primary-btn {
       background-color: var(--purple);
       color: #FFFFFF;
       border: 2px solid var(--border);
       border-radius: 999px;
-      padding: 14px 30px;
+      padding: 13px 24px;
       font-family: inherit;
-      font-size: 18px;
+      font-size: 16px;
       font-weight: 800;
+      line-height: 1.3;
       letter-spacing: 0.01em;
       cursor: pointer;
       box-shadow: 3px 3px 0 var(--border);
@@ -857,12 +867,10 @@
         </div>
 
         <h1>Is a Bronze Macho Man Statue in Downtown Downers Grove in 2027.</h1>
-        <p class="subhead">
-          It is time to celebrate Randy Poffo, Downers Grove North Class of ’71.<br />
-          Because the cream always rises to the top of the Christmas tree.
-        </p>
+        <p class="subhead">It is time to celebrate Randy Poffo, Downers Grove North Class of ’71.</p>
+        <p class="subhead-cream">Because the cream always rises to the top of the Christmas tree.</p>
 
-        <button type="button" class="primary-btn" id="whyBtn">Why?</button>
+        <button type="button" class="primary-btn" id="whyBtn">Why does Downers Need The Macho Monument?</button>
 
         <div class="why-box" id="whyBox" aria-live="polite">
           <p class="why-text" id="whyText"></p>
@@ -886,7 +894,7 @@
 
         <hr class="section-divider" />
 
-        <!-- NEW LINE ABOVE MACHO MONUMENT BUTTON -->
+        <!-- CHEER CALLOUT ABOVE MACHO MONUMENT BUTTON -->
         <p class="cheer-callout">
           The best way to spread Christmas cheer is having a Macho Man Statue in Downtown Downers Grove.
         </p>
@@ -942,7 +950,7 @@
             <button type="submit" class="pledge-submit-btn" id="pledgeSubmitBtn">
               Lock In My Pledge (No Money Today)
             </button>
-            <div class="pledge-status" id="pledgeStatus"></div>
+            <div class="pledge-status" id="pledgeStatus" role="status" aria-live="polite"></div>
           </form>
         </section>
 
@@ -982,7 +990,7 @@
       "Hinsdale has historic plaques. Downers Grove needs a statue of the guy who body-slammed Ricky 'The Dragon' Steamboat.",
       "Rudolph has a shiny nose, but Macho Man has bronze wraparound sunglasses that reflect the Tivoli marquee.",
       "The Ghost of Christmas Past already visited Downers Grove North Class of ’71, and he said 'Why isn't there a Macho Monument yet'.",
-      "Property values within a three-block radius of Main Street go up 12% the second the monument gets built in Downers Grove.",
+      "Property values within a three-block radius of Main Street go up 12% the second the monument .",
       "He made a list, he checked it twice, and Naperville still doesn't have a single former Intercontinental Champion."
     ];
 
@@ -996,7 +1004,8 @@
 
     let deck = [];
     let lastShown = "";
-    let smsIndex = 0;
+    let smsDeck = [];
+    let lastSms = "";
     let currentTotal = 0;
     let currentCount = 0;
 
@@ -1022,19 +1031,38 @@
     const pledgeSubmitBtn = document.getElementById("pledgeSubmitBtn");
     const pledgeStatus = document.getElementById("pledgeStatus");
 
-    function setSmsMessage(index) {
-      const msg = smsMessages[index % smsMessages.length];
+    function randomIndex(max) {
+      if (window.crypto && window.crypto.getRandomValues) {
+        const arr = new Uint32Array(1);
+        window.crypto.getRandomValues(arr);
+        return arr[0] % max;
+      }
+      return Math.floor(Math.random() * max);
+    }
+
+    function buildShuffledList(items, avoidItem) {
+      const copy = [...items];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = randomIndex(i + 1);
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      if (copy[copy.length - 1] === avoidItem && copy.length > 1) {
+        [copy[0], copy[copy.length - 1]] = [copy[copy.length - 1], copy[0]];
+      }
+      return copy;
+    }
+
+    function applySmsMessage(msg) {
+      lastSms = msg;
       smsPreview.textContent = msg;
       shareBtn.href = `sms:?&body=${encodeURIComponent(msg)}`;
     }
 
     function shuffleSmsMessage() {
-      let nextIdx = randomIndex(smsMessages.length);
-      if (smsMessages.length > 1 && nextIdx === smsIndex) {
-        nextIdx = (smsIndex + 1) % smsMessages.length;
+      if (smsDeck.length === 0) {
+        smsDeck = buildShuffledList(smsMessages, lastSms);
       }
-      smsIndex = nextIdx;
-      setSmsMessage(smsIndex);
+      applySmsMessage(smsDeck.pop());
     }
 
     function formatCurrency(num) {
@@ -1059,7 +1087,7 @@
     }
 
     async function loadPledgeTotals() {
-      if (!SCRIPT_URL) return;
+      if (!SCRIPT_URL || SCRIPT_URL.includes("YOUR_APPS_SCRIPT")) return;
       try {
         const res = await fetch(`${SCRIPT_URL}?t=${Date.now()}`);
         const data = await res.json();
@@ -1080,7 +1108,15 @@
 
       if (!name || !email || !yes || isNaN(amount) || amount <= 0) {
         pledgeStatus.className = "pledge-status error";
+        pledgeStatus.style.display = "block";
         pledgeStatus.textContent = "Please fill in all fields, check the box, and enter a pledge amount.";
+        return;
+      }
+
+      if (!SCRIPT_URL || SCRIPT_URL.includes("YOUR_APPS_SCRIPT")) {
+        pledgeStatus.className = "pledge-status error";
+        pledgeStatus.style.display = "block";
+        pledgeStatus.textContent = "Alert: Google Sheet Web App URL (SCRIPT_URL) is not configured yet.";
         return;
       }
 
@@ -1104,6 +1140,7 @@
           );
           launchUnwrapConfetti();
           pledgeStatus.className = "pledge-status success";
+          pledgeStatus.style.display = "block";
           pledgeStatus.textContent = "Pledge received! We'll reach out when the time comes to solicit donations. Thank you for your support.";
           pledgeForm.reset();
         } else {
@@ -1111,33 +1148,13 @@
         }
       } catch (err) {
         pledgeStatus.className = "pledge-status error";
+        pledgeStatus.style.display = "block";
         pledgeStatus.textContent = "Could not save to Google Sheets right now. Make sure your Apps Script Web App is deployed with 'Who has access: Anyone'.";
       } finally {
         pledgeSubmitBtn.disabled = false;
         pledgeSubmitBtn.textContent = "Lock In My Pledge (No Money Today)";
       }
     });
-
-    function randomIndex(max) {
-      if (window.crypto && window.crypto.getRandomValues) {
-        const arr = new Uint32Array(1);
-        window.crypto.getRandomValues(arr);
-        return arr[0] % max;
-      }
-      return Math.floor(Math.random() * max);
-    }
-
-    function buildShuffledDeck() {
-      const copy = [...reasons];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = randomIndex(i + 1);
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      if (copy[copy.length - 1] === lastShown && copy.length > 1) {
-        [copy[0], copy[copy.length - 1]] = [copy[copy.length - 1], copy[0]];
-      }
-      return copy;
-    }
 
     function launchUnwrapConfetti() {
       confettiLayer.innerHTML = "";
@@ -1194,12 +1211,12 @@
       revealView.classList.remove("active");
       wrappedView.classList.remove("hidden");
       whyBox.classList.remove("active");
-      whyBtn.textContent = "Why?";
+      whyBtn.textContent = "Why does Downers Need The Macho Monument?";
     }
 
     function nextReason() {
       if (deck.length === 0) {
-        deck = buildShuffledDeck();
+        deck = buildShuffledList(reasons, lastShown);
       }
       const pick = deck.pop();
       lastShown = pick;
@@ -1208,8 +1225,9 @@
       whyBtn.textContent = "Why else?";
     }
 
-    deck = buildShuffledDeck();
-    setSmsMessage(0);
+    deck = buildShuffledList(reasons, "");
+    smsDeck = buildShuffledList(smsMessages, smsMessages[0]);
+    applySmsMessage(smsMessages[0]);
     loadPledgeTotals();
 
     openGiftBtn.addEventListener("click", unwrapGift);
