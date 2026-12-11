@@ -4,15 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>All Downers Grove Wants for Christmas...</title>
-  <meta name="description" content="There's One Gift That's Pure DG Civic Pride. Tap to Unwrap." />
+  <meta name="description" content="There's One Gift That's Pure DG Civic Pride. Tap to open the present." />
 
   <!-- Open Graph / iMessage & SMS Link Preview (Spoiler-Free Wrapped Box) -->
   <meta property="og:title" content="All Downers Grove Wants for Christmas..." />
   <meta property="og:description" content="To: Downers Grove • From: The North Pole. Tap to open the package." />
   <meta property="og:image" content="https://alldownerswantsforchristmas.com/og-gift.jpg" />
+  <meta property="og:image:secure_url" content="https://alldownerswantsforchristmas.com/og-gift.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:url" content="https://alldownerswantsforchristmas.com/" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://alldownerswantsforchristmas.com/og-gift.jpg" />
   <link rel="canonical" href="https://alldownerswantsforchristmas.com/" />
 
   <!-- Favicon: Purple Gift Box with Gold Ribbon -->
@@ -144,18 +149,22 @@
       margin-bottom: 14px;
     }
 
-    button.zip-pill {
+    /* Bigger Pride of Downers Grove pill on reveal */
+    button.zip-pill.pride-pill {
+      font-size: clamp(13px, 3.6vw, 15.5px);
+      padding: 7px 18px;
+      border-width: 2px;
       cursor: pointer;
       transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
     }
 
-    button.zip-pill:hover {
+    button.zip-pill.pride-pill:hover {
       background: var(--purple);
       color: #FFFFFF;
       border-style: solid;
     }
 
-    button.zip-pill:active {
+    button.zip-pill.pride-pill:active {
       transform: scale(0.97);
     }
 
@@ -282,25 +291,10 @@
       line-height: 1.5;
       color: var(--muted);
       max-width: 420px;
-      margin: 0 auto 14px;
-    }
-
-    .subhead-cream {
-      display: inline-block;
-      font-size: 17px;
-      font-weight: 800;
-      line-height: 1.35;
-      color: var(--purple);
-      background-color: var(--gold-light);
-      border: 2px solid var(--gold);
-      border-radius: 10px;
-      padding: 10px 18px;
-      max-width: 430px;
       margin: 0 auto 20px;
-      box-shadow: 2px 2px 0 var(--border);
     }
 
-    /* Primary Action Button ("Open the Package" / "Why does Downers Need The Macho Monument?") */
+    /* Primary Action Button ("Open the Present NOW" / "Why Does Downers Grove Need The Macho Monument.") */
     .primary-btn {
       background-color: var(--purple);
       color: #FFFFFF;
@@ -326,7 +320,7 @@
       box-shadow: 1px 1px 0 var(--border);
     }
 
-    /* Reason Quote Box (Alma Otter style) */
+    /* Reason Quote Box */
     .why-box {
       width: 100%;
       margin-top: 18px;
@@ -360,98 +354,6 @@
       text-align: left;
     }
 
-    /* TEXT MESSAGE SHARE BOX WITH SHUFFLE MODE */
-    .sms-box {
-      width: 100%;
-      margin-top: 18px;
-      background: var(--gold-light);
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      text-align: left;
-      box-shadow: 3px 3px 0 var(--border);
-    }
-
-    .sms-box-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-      gap: 8px;
-    }
-
-    .sms-box-label {
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--purple);
-    }
-
-    .shuffle-sms-btn {
-      background: #FFFFFF;
-      color: var(--ink);
-      border: 1.5px solid var(--border);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      transition: background-color 0.15s ease, transform 0.1s ease;
-    }
-
-    .shuffle-sms-btn:hover {
-      background: var(--purple-light);
-    }
-
-    .shuffle-sms-btn:active {
-      transform: scale(0.96);
-    }
-
-    .sms-preview {
-      font-size: 13.5px;
-      font-weight: 700;
-      line-height: 1.4;
-      color: var(--ink);
-      background: #FFFFFF;
-      border: 1.5px dashed var(--purple);
-      border-radius: 8px;
-      padding: 9px 11px;
-      margin-bottom: 10px;
-    }
-
-    .share-btn {
-      width: 100%;
-      background-color: var(--gold);
-      color: var(--ink);
-      border: 2px solid var(--border);
-      border-radius: 999px;
-      padding: 10px 20px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      box-shadow: 2px 2px 0 var(--border);
-      transition: transform 0.1s ease, background-color 0.15s ease;
-    }
-
-    .share-btn:hover {
-      background-color: #F4B800;
-    }
-
-    .share-btn:active {
-      transform: translate(1px, 1px);
-      box-shadow: 1px 1px 0 var(--border);
-    }
-
     /* DIVIDER */
     .section-divider {
       width: 100%;
@@ -460,71 +362,42 @@
       margin: 22px 0;
     }
 
-    /* BIG MACHO MONUMENT BUTTON (ABOVE PLEDGE FORM) */
-    .big-hub-btn {
-      width: 100%;
-      background-color: var(--purple);
-      color: #FFFFFF;
-      border: 2.5px solid var(--border);
-      border-radius: 12px;
-      padding: 16px 18px;
-      text-decoration: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 4px 4px 0 var(--gold);
-      margin-bottom: 18px;
-      transition: transform 0.1s ease, background-color 0.15s ease;
-    }
-
-    .big-hub-btn:hover {
-      background-color: var(--purple-dark);
-    }
-
-    .big-hub-btn:active {
-      transform: translate(2px, 2px);
-    }
-
-    .big-hub-cheer {
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 1.38;
-      color: #FFFFFF;
-      max-width: 420px;
-    }
-
-    .big-hub-title {
-      font-size: 17.5px;
-      font-weight: 800;
-      color: #FFD54F;
-      letter-spacing: 0.01em;
-    }
-
-    .big-hub-sub {
-      font-size: 12px;
-      font-weight: 700;
-      color: #EDE7F6;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    /* PLEDGE THERMOMETER & FORM */
+    /* BIG PLEDGE CTA & FORM SECTION */
     .pledge-section {
       width: 100%;
       text-align: left;
       background: var(--purple-tint);
-      border: 2px solid var(--purple);
-      border-radius: 12px;
-      padding: 18px 16px;
+      border: 2.5px solid var(--purple);
+      border-radius: 14px;
+      padding: 20px 16px;
+      box-shadow: 4px 4px 0 var(--gold);
     }
 
-    .pledge-section h2 {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--purple);
-      margin-bottom: 4px;
+    .big-pledge-cta {
       text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .big-pledge-cta-eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      background: var(--gold);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 12px;
+      margin-bottom: 8px;
+    }
+
+    .big-pledge-cta h2 {
+      font-size: clamp(1.35rem, 4.4vw, 1.65rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--purple);
+      margin-bottom: 6px;
     }
 
     .pledge-disclaimer {
@@ -737,6 +610,147 @@
       border: 2px solid #C62828;
     }
 
+    /* BIG MACHO MONUMENT BUTTON (BELOW PLEDGE FORM) */
+    .big-hub-btn {
+      width: 100%;
+      background-color: var(--purple);
+      color: #FFFFFF;
+      border: 2.5px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 4px 4px 0 var(--gold);
+      margin-top: 18px;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .big-hub-btn:hover {
+      background-color: var(--purple-dark);
+    }
+
+    .big-hub-btn:active {
+      transform: translate(2px, 2px);
+    }
+
+    .big-hub-cheer {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.38;
+      color: #FFFFFF;
+      max-width: 420px;
+    }
+
+    .big-hub-title {
+      font-size: 17.5px;
+      font-weight: 800;
+      color: #FFD54F;
+      letter-spacing: 0.01em;
+    }
+
+    .big-hub-sub {
+      font-size: 12px;
+      font-weight: 700;
+      color: #EDE7F6;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* TEXT MESSAGE SHARE BOX WITH SHUFFLE MODE (BELOW MACHOMONUMENT BUTTON) */
+    .sms-box {
+      width: 100%;
+      margin-top: 18px;
+      background: var(--gold-light);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: left;
+      box-shadow: 3px 3px 0 var(--border);
+    }
+
+    .sms-box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .sms-box-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--purple);
+    }
+
+    .shuffle-sms-btn {
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .shuffle-sms-btn:hover {
+      background: var(--purple-light);
+    }
+
+    .shuffle-sms-btn:active {
+      transform: scale(0.96);
+    }
+
+    .sms-preview {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--ink);
+      background: #FFFFFF;
+      border: 1.5px dashed var(--purple);
+      border-radius: 8px;
+      padding: 9px 11px;
+      margin-bottom: 10px;
+    }
+
+    .share-btn {
+      width: 100%;
+      background-color: var(--gold);
+      color: var(--ink);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 2px 2px 0 var(--border);
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .share-btn:hover {
+      background-color: #F4B800;
+    }
+
+    .share-btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--border);
+    }
+
     /* SOCIAL LINKS */
     .social-row {
       display: flex;
@@ -863,7 +877,7 @@
 
       <!-- STAGE 2: UNWRAPPED REVEAL -->
       <div class="reveal-stage" id="revealView">
-        <button type="button" class="zip-pill" id="resetGiftBtn" title="Back to wrapped present">
+        <button type="button" class="zip-pill pride-pill" id="resetGiftBtn" title="Back to wrapped present">
           The Pride of Downers Grove.
         </button>
 
@@ -877,49 +891,24 @@
           />
         </div>
 
-        <h1>Is a Macho Man Statue in Downtown Downers Grove in 2027.</h1>
+        <h1>Is a Bronze Macho Man Statue in Downtown Downers Grove in 2027.</h1>
         <p class="subhead">It is time to celebrate Randy Poffo, Downers Grove North Class of ’71.</p>
-        <p class="subhead-cream">
-          Because the Cream Always Rises to the Top<br />
-          (Of the Christmas Tree).
-        </p>
 
-        <button type="button" class="primary-btn" id="whyBtn">Why does Downers Need The Macho Monument?</button>
+        <!-- WHY BUTTON & BOX -->
+        <button type="button" class="primary-btn" id="whyBtn">Why Does Downers Grove Need The Macho Monument.</button>
 
         <div class="why-box" id="whyBox" aria-live="polite">
           <p class="why-text" id="whyText"></p>
         </div>
 
-        <!-- TEXT MESSAGE SHARE BOX WITH SHUFFLE MODE -->
-        <div class="sms-box">
-          <div class="sms-box-header">
-            <span class="sms-box-label">Group Chat Text Message</span>
-            <button type="button" class="shuffle-sms-btn" id="shuffleSmsBtn" title="Shuffle text message">
-              🔀 Shuffle Text
-            </button>
-          </div>
-          <p class="sms-preview" id="smsPreview">
-            See what Downers Grove wants for Christmas. Click to open the present. https://alldownerswantsforchristmas.com/ 🎅✨
-          </p>
-          <a class="share-btn" id="shareBtn" href="sms:?&body=See%20what%20Downers%20Grove%20wants%20for%20Christmas.%20Click%20to%20open%20the%20present.%20https%3A%2F%2Falldownerswantsforchristmas.com%2F%20%F0%9F%8E%85%E2%9C%A8">
-            🎁 Text This Gift to the Group Chat
-          </a>
-        </div>
-
         <hr class="section-divider" />
 
-        <!-- BIG MACHO MONUMENT CTA BUTTON (ABOVE PLEDGE FORM) -->
-        <a class="big-hub-btn" href="https://machomonument.com/" target="_blank" rel="noopener">
-          <div class="big-hub-cheer">
-            The best way to spread Christmas cheer is buying and wearing a Macho Monument T-Shirt around town.
-          </div>
-          <div class="big-hub-title">Buy merch, Back the Movement →</div>
-          <div class="big-hub-sub">Visit MachoMonument.com</div>
-        </a>
-
-        <!-- PLEDGE THERMOMETER & GOOGLE SHEET FORM -->
+        <!-- BIG PLEDGE CTA & GOOGLE SHEET FORM -->
         <section class="pledge-section" aria-label="Macho Man Statue Pledge Tracker">
-          <h2>Pledge to Fund the Macho Monument</h2>
+          <div class="big-pledge-cta">
+            <span class="big-pledge-cta-eyebrow">Help us Make This a Reality</span>
+            <h2>Pledge to Fund the Macho Monument</h2>
+          </div>
           <p class="pledge-disclaimer">This is a pledge only. No donations are collected today.</p>
 
           <div class="thermo-wrap">
@@ -966,6 +955,31 @@
           </form>
         </section>
 
+        <!-- BIG MACHO MONUMENT BUTTON (BELOW PLEDGE FORM) -->
+        <a class="big-hub-btn" href="https://machomonument.com/" target="_blank" rel="noopener">
+          <div class="big-hub-cheer">
+            The best way to spread Christmas cheer is buying and wearing a Macho Monument T-Shirt around town.
+          </div>
+          <div class="big-hub-title">Buy merch, Back the Movement →</div>
+          <div class="big-hub-sub">Visit MachoMonument.com</div>
+        </a>
+
+        <!-- GROUP TEXT MESSAGE SHARE BOX (BELOW MACHOMONUMENT BUTTON) -->
+        <div class="sms-box">
+          <div class="sms-box-header">
+            <span class="sms-box-label">Group Chat Text Message</span>
+            <button type="button" class="shuffle-sms-btn" id="shuffleSmsBtn" title="Shuffle text message">
+              🔀 Shuffle Text
+            </button>
+          </div>
+          <p class="sms-preview" id="smsPreview">
+            See what Downers Grove wants for Christmas. Click to open the present. https://alldownerswantsforchristmas.com/ 🎅✨
+          </p>
+          <a class="share-btn" id="shareBtn" href="sms:?&body=See%20what%20Downers%20Grove%20wants%20for%20Christmas.%20Click%20to%20open%20the%20present.%20https%3A%2F%2Falldownerswantsforchristmas.com%2F%20%F0%9F%8E%85%E2%9C%A8">
+            🎁 Text This Gift to the Group Chat
+          </a>
+        </div>
+
         <!-- SOCIAL FOLLOW LINKS -->
         <div class="social-row">
           <a class="social-pill" href="https://www.instagram.com/machomonument/" target="_blank" rel="noopener">
@@ -1002,7 +1016,7 @@
       "Hinsdale has historic plaques. Downers Grove needs a statue of the guy who body-slammed Ricky 'The Dragon' Steamboat.",
       "Rudolph has a shiny nose, but Macho Man has bronze wraparound sunglasses that reflect the Tivoli marquee.",
       "The Ghost of Christmas Past already visited Downers Grove North Class of ’71, and he said 'Why isn't there a Macho Monument yet'.",
-      "Property values within a three-block radius of Main Street go up 12% the second the monument .",
+      "Property values within a three-block radius of Main Street go up 12% the second the monument goes up.",
       "He made a list, he checked it twice, and Naperville still doesn't have a single former Intercontinental Champion."
     ];
 
@@ -1223,7 +1237,7 @@
       revealView.classList.remove("active");
       wrappedView.classList.remove("hidden");
       whyBox.classList.remove("active");
-      whyBtn.textContent = "Why does Downers Need The Macho Monument?";
+      whyBtn.textContent = "Why Does Downers Grove Need The Macho Monument.";
     }
 
     function nextReason() {
