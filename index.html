@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>All Downers Grove Wants for Christmas...</title>
-  <meta name="description" content="One Gift That's Pure DG Civic Pride. Tap to unwrap." />
+  <meta name="description" content="One gift. Pure 60515 + 60516 civic pride. Tap to unwrap." />
 
   <!-- Open Graph / iMessage & SMS Link Preview (Spoiler-Free Wrapped Box) -->
   <meta property="og:title" content="All Downers Grove Wants for Christmas..." />
@@ -273,7 +273,7 @@
       letter-spacing: -0.025em;
       line-height: 1.14;
       color: var(--ink);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .subhead {
@@ -282,16 +282,22 @@
       line-height: 1.5;
       color: var(--muted);
       max-width: 420px;
-      margin: 0 auto 12px;
+      margin: 0 auto 14px;
     }
 
     .subhead-cream {
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.5;
+      display: inline-block;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.35;
       color: var(--purple);
-      max-width: 420px;
+      background-color: var(--gold-light);
+      border: 2px solid var(--gold);
+      border-radius: 10px;
+      padding: 10px 18px;
+      max-width: 430px;
       margin: 0 auto 20px;
+      box-shadow: 2px 2px 0 var(--border);
     }
 
     /* Primary Action Button ("Open the Package" / "Why does Downers Need The Macho Monument?") */
@@ -454,16 +460,6 @@
       margin: 22px 0;
     }
 
-    /* CHEER CALLOUT ABOVE MACHO MONUMENT BUTTON */
-    .cheer-callout {
-      font-size: 16px;
-      font-weight: 800;
-      line-height: 1.4;
-      color: var(--purple);
-      margin-bottom: 14px;
-      max-width: 430px;
-    }
-
     /* BIG MACHO MONUMENT BUTTON (ABOVE PLEDGE FORM) */
     .big-hub-btn {
       width: 100%;
@@ -471,14 +467,12 @@
       color: #FFFFFF;
       border: 2.5px solid var(--border);
       border-radius: 12px;
-      padding: 15px 18px;
-      font-size: 17px;
-      font-weight: 800;
+      padding: 16px 18px;
       text-decoration: none;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 6px;
       box-shadow: 4px 4px 0 var(--gold);
       margin-bottom: 18px;
       transition: transform 0.1s ease, background-color 0.15s ease;
@@ -492,10 +486,27 @@
       transform: translate(2px, 2px);
     }
 
-    .big-hub-btn span {
-      font-size: 12.5px;
+    .big-hub-cheer {
+      font-size: 14px;
       font-weight: 700;
+      line-height: 1.38;
+      color: #FFFFFF;
+      max-width: 420px;
+    }
+
+    .big-hub-title {
+      font-size: 17.5px;
+      font-weight: 800;
       color: #FFD54F;
+      letter-spacing: 0.01em;
+    }
+
+    .big-hub-sub {
+      font-size: 12px;
+      font-weight: 700;
+      color: #EDE7F6;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
 
     /* PLEDGE THERMOMETER & FORM */
@@ -811,7 +822,7 @@
       <div id="wrappedView">
         <div class="zip-pill">Special Delivery • 60515 + 60516</div>
 
-        <div class="gift-stage" id="giftTrigger" role="button" tabindex="0" aria-label="Open the Christmas Present">
+        <div class="gift-stage" id="giftTrigger" role="button" tabindex="0" aria-label="Open the Christmas package">
           <div class="gift-box-wrap" id="giftBoxWrap">
             <svg viewBox="0 0 220 210" width="210" height="205" fill="none" xmlns="http://www.w3.org/2000/svg">
               <!-- Shadow -->
@@ -846,8 +857,8 @@
         </div>
 
         <h1>All Downers Grove Wants for Christmas...</h1>
-        <p class="subhead">One Gift That's Pure DG Civic Pride.</p>
-        <button type="button" class="primary-btn" id="openGiftBtn">Open the Present Now!</button>
+        <p class="subhead">One gift. Pure 60515 + 60516 civic pride.</p>
+        <button type="button" class="primary-btn" id="openGiftBtn">Open the Package</button>
       </div>
 
       <!-- STAGE 2: UNWRAPPED REVEAL -->
@@ -866,9 +877,12 @@
           />
         </div>
 
-        <h1>Is a Macho Man Statue in Downtown Downers Grove in 2027.</h1>
+        <h1>Is a Bronze Macho Man Statue in Downtown Downers Grove in 2027.</h1>
         <p class="subhead">It is time to celebrate Randy Poffo, Downers Grove North Class of ’71.</p>
-        <p class="subhead-cream">Because the Cream Always Rises to the Top <br>(of the Christmas Tree).</p>
+        <p class="subhead-cream">
+          Because the Cream Always Rises to the Top<br />
+          (Of the Christmas Tree).
+        </p>
 
         <button type="button" class="primary-btn" id="whyBtn">Why does Downers Need The Macho Monument?</button>
 
@@ -894,24 +908,22 @@
 
         <hr class="section-divider" />
 
-        <!-- CHEER CALLOUT ABOVE MACHO MONUMENT BUTTON -->
-        <p class="cheer-callout">
-          The best way to spread Christmas cheer is having a Macho Man Statue in Downtown Downers Grove.
-        </p>
-
         <!-- BIG MACHO MONUMENT CTA BUTTON (ABOVE PLEDGE FORM) -->
         <a class="big-hub-btn" href="https://machomonument.com/" target="_blank" rel="noopener">
-          Buy merch, Back the Movement →
-          <span>Visit MachoMonument.com</span>
+          <div class="big-hub-cheer">
+            The best way to spread Christmas cheer is buying and wearing a Macho Monument T-Shirt around town.
+          </div>
+          <div class="big-hub-title">Buy merch, Back the Movement →</div>
+          <div class="big-hub-sub">Visit MachoMonument.com</div>
         </a>
 
         <!-- PLEDGE THERMOMETER & GOOGLE SHEET FORM -->
         <section class="pledge-section" aria-label="Macho Man Statue Pledge Tracker">
           <h2>Pledge to Fund the Macho Monument</h2>
-          <p class="pledge-disclaimer">Pledge only — no money is collected today.</p>
+          <p class="pledge-disclaimer">This is a pledge only. No donations are collected today.</p>
 
           <div class="thermo-wrap">
-            <div class="thermo-headline" id="thermoHeadline">$0.00 pledged from 0 Macho Man Supporters</div>
+            <div class="thermo-headline" id="thermoHeadline">$0.00 pledged from 0 pledgers</div>
             <div class="thermo-call">Help us reach our $50,000.00 fundraising pledge goal</div>
             <div class="thermo-track" role="progressbar" aria-valuemin="0" aria-valuemax="50000" aria-valuenow="0" id="thermoProgress">
               <div class="thermo-fill" id="thermoFill"></div>
@@ -1078,7 +1090,7 @@
       currentTotal = Math.max(0, Number(total) || 0);
       currentCount = Math.max(0, Number(count) || 0);
       const pct = Math.min(100, (currentTotal / GOAL_AMOUNT) * 100);
-      const pledgerLabel = currentCount === 1 ? "Supporter" : "Supporters";
+      const pledgerLabel = currentCount === 1 ? "pledger" : "pledgers";
 
       thermoHeadline.textContent = `${formatCurrency(currentTotal)} pledged from ${currentCount} ${pledgerLabel}`;
       thermoFill.style.width = `${pct.toFixed(2)}%`;
