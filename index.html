@@ -130,6 +130,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      font-family: inherit;
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.08em;
@@ -141,6 +142,21 @@
       padding: 4px 12px;
       margin-top: 4px;
       margin-bottom: 16px;
+    }
+
+    button.zip-pill {
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+
+    button.zip-pill:hover {
+      background: var(--purple);
+      color: #FFFFFF;
+      border-style: solid;
+    }
+
+    button.zip-pill:active {
+      transform: scale(0.97);
     }
 
     /* STAGE 1: WRAPPED GIFT BOX */
@@ -228,11 +244,10 @@
 
     .statue-frame {
       width: 100%;
-      max-width: 280px;
+      max-width: 320px;
       border-radius: 12px;
       border: 2.5px solid var(--purple);
-      background: linear-gradient(180deg, var(--purple-tint) 0%, #FFFFFF 100%);
-      padding: 12px 12px 0;
+      padding: 0;
       margin-bottom: 16px;
       box-shadow: 3px 3px 0 var(--gold);
       overflow: hidden;
@@ -242,7 +257,6 @@
       width: 100%;
       height: auto;
       display: block;
-      border-radius: 8px 8px 0 0;
     }
 
     h1 {
@@ -478,10 +492,11 @@
 
       <!-- STAGE 2: UNWRAPPED REVEAL -->
       <div class="reveal-stage" id="revealView">
-        <div class="zip-pill">DGN Class of ’71 • North Main Street Station</div>
+        <button type="button" class="zip-pill" id="resetGiftBtn" title="Back to wrapped present">
+          The Pride of Downers Grove.
+        </button>
 
         <div class="statue-frame">
-          <!-- Upload your statue illustration as macho-statue.png; falls back to crisp bronze SVG if missing -->
           <img
             src="macho-statue.png"
             alt="Bronze statue of Randy Macho Man Savage wearing a cowboy hat, sunglasses, and Santa hat in Downers Grove"
@@ -551,6 +566,7 @@
     const giftBoxWrap = document.getElementById("giftBoxWrap");
     const openGiftBtn = document.getElementById("openGiftBtn");
     const giftTrigger = document.getElementById("giftTrigger");
+    const resetGiftBtn = document.getElementById("resetGiftBtn");
     const whyBtn = document.getElementById("whyBtn");
     const whyBox = document.getElementById("whyBox");
     const whyText = document.getElementById("whyText");
@@ -626,11 +642,17 @@
       }, 420);
     }
 
-    function updateShareLink(reason) {
-      // Keep the SMS preview spoiler-free so recipients still get the wrapped gift surprise
-      const msg = reason
-        ? `All Downers Grove wants for Christmas... open this: ${pageUrl}`
-        : `All Downers Grove wants for Christmas... open this: ${pageUrl}`;
+    function resetGift() {
+      giftBoxWrap.classList.remove("unwrapping");
+      openGiftBtn.disabled = false;
+      revealView.classList.remove("active");
+      wrappedView.classList.remove("hidden");
+      whyBox.classList.remove("active");
+      whyBtn.textContent = "Why?";
+    }
+
+    function updateShareLink() {
+      const msg = `All Downers Grove wants for Christmas... open this: ${pageUrl}`;
       shareBtn.href = `sms:?&body=${encodeURIComponent(msg)}`;
     }
 
@@ -643,7 +665,7 @@
       whyText.textContent = pick;
       whyBox.classList.add("active");
       whyBtn.textContent = "Why else?";
-      updateShareLink(pick);
+      updateShareLink();
     }
 
     deck = buildShuffledDeck();
@@ -655,6 +677,7 @@
         unwrapGift();
       }
     });
+    resetGiftBtn.addEventListener("click", resetGift);
     whyBtn.addEventListener("click", nextReason);
 
     // Subtle Purple Snowfall
@@ -700,3 +723,4 @@
   </script>
 </body>
 </html>
+
