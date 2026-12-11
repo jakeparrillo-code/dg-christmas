@@ -146,7 +146,7 @@
       border-radius: 999px;
       padding: 5px 13px;
       margin-top: 4px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     button.zip-pill.pride-pill {
@@ -173,7 +173,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin: 8px 0 22px;
+      margin: 8px 0 20px;
       cursor: pointer;
       user-select: none;
     }
@@ -233,7 +233,7 @@
       font-weight: 700;
     }
 
-    /* STAGE 2: PUNCHLINE HERO WITH GENEROUS BREATHING ROOM */
+    /* STAGE 2: PUNCHLINE HERO + PLEDGE BOX */
     .reveal-stage {
       display: none;
       flex-direction: column;
@@ -253,12 +253,9 @@
 
     .punchline-hero {
       width: 100%;
-      max-width: 460px;
-      padding: 20px 18px 24px;
-      margin: 4px auto 8px;
-      background: linear-gradient(180deg, #FAF7FD 0%, #FFFDF8 100%);
-      border: 2px solid #DDD5EC;
-      border-radius: 14px;
+      max-width: 480px;
+      padding: 18px 14px 6px;
+      margin: 2px auto 16px;
     }
 
     .reveal-kicker {
@@ -292,7 +289,11 @@
       letter-spacing: -0.025em;
       line-height: 1.12;
       color: var(--ink);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+    }
+
+    #wrappedView h1 {
+      margin-bottom: 22px;
     }
 
     .subhead {
@@ -300,8 +301,12 @@
       font-weight: 600;
       line-height: 1.55;
       color: var(--muted);
-      max-width: 410px;
-      margin: 0 auto 24px;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .pre-gift-subhead {
+      margin-bottom: 14px;
     }
 
     .primary-btn {
@@ -329,63 +334,21 @@
       box-shadow: 1px 1px 0 var(--border);
     }
 
-    /* Reason Quote Box */
-    .why-box {
-      width: 100%;
-      max-width: 460px;
-      margin-top: 18px;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .why-box.active {
-      display: flex;
-      animation: fadeSlide 0.25s ease forwards;
-    }
-
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .why-text {
-      width: 100%;
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 1.5;
-      color: var(--ink);
-      background-color: var(--purple-tint);
-      border: 1.5px solid var(--purple);
-      border-left: 5px solid var(--gold);
-      padding: 14px 16px;
-      border-radius: 8px;
-      text-align: left;
-    }
-
-    /* Generous Section Spacing Below the Punchline */
-    .section-divider {
-      width: 100%;
-      border: 0;
-      border-top: 2px dashed #D8D2C7;
-      margin: 34px 0 30px;
-    }
-
-    /* BIG PLEDGE CTA & FORM SECTION */
+    /* PRIMARY CTA: PLEDGE FORM & THERMOMETER IN ITS OWN BOX */
     .pledge-section {
       width: 100%;
       text-align: left;
       background: var(--purple-tint);
-      border: 2.5px solid var(--purple);
-      border-radius: 14px;
-      padding: 22px 18px;
-      box-shadow: 4px 4px 0 var(--gold);
+      border: 3px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 20px;
+      box-shadow: 6px 6px 0 var(--purple);
+      margin-top: 6px;
     }
 
     .big-pledge-cta {
       text-align: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .big-pledge-cta-eyebrow {
@@ -398,20 +361,20 @@
       background: var(--gold);
       border: 1.5px solid var(--border);
       border-radius: 999px;
-      padding: 3px 12px;
-      margin-bottom: 8px;
+      padding: 4px 13px;
+      margin-bottom: 10px;
     }
 
     .big-pledge-cta h2 {
-      font-size: clamp(1.35rem, 4.4vw, 1.65rem);
+      font-size: clamp(1.45rem, 4.8vw, 1.8rem);
       font-weight: 800;
-      line-height: 1.2;
+      line-height: 1.18;
       color: var(--purple);
       margin-bottom: 6px;
     }
 
     .pledge-disclaimer {
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--muted);
       text-align: center;
@@ -506,9 +469,9 @@
     .field-group input[type="email"],
     .field-group input[type="number"] {
       width: 100%;
-      padding: 10px 12px;
+      padding: 11px 12px;
       font-family: inherit;
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 600;
       border: 2px solid var(--border);
       border-radius: 8px;
@@ -571,15 +534,16 @@
       width: 100%;
       background-color: var(--gold);
       color: var(--ink);
-      border: 2px solid var(--border);
+      border: 2.5px solid var(--border);
       border-radius: 999px;
-      padding: 12px 20px;
+      padding: 14px 22px;
       font-family: inherit;
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 3px 3px 0 var(--border);
-      transition: transform 0.1s ease, background-color 0.15s ease;
+      box-shadow: 4px 4px 0 var(--border);
+      transition: transform 0.1s ease, background-color 0.15s ease, box-shadow 0.1s ease;
+      margin-top: 2px;
     }
 
     .pledge-submit-btn:hover {
@@ -620,70 +584,178 @@
       border: 2px solid #C62828;
     }
 
-    /* Secondary Action Area Below Pledge Form */
-    .secondary-actions {
+    /* WHY SECTION (UNDER PLEDGE FORM, ABOVE MORE WAYS TO SUPPORT) */
+    .why-section {
       width: 100%;
       margin-top: 24px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      align-items: center;
     }
 
-    .big-hub-btn {
+    .why-btn {
       width: 100%;
       background-color: var(--purple);
       color: #FFFFFF;
       border: 2px solid var(--border);
-      border-radius: 12px;
-      padding: 15px 18px;
+      border-radius: 999px;
+      padding: 13px 22px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.3;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--border);
+      transition: transform 0.1s ease, background-color 0.15s ease, box-shadow 0.1s ease;
+    }
+
+    .why-btn:hover {
+      background-color: var(--purple-dark);
+    }
+
+    .why-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--border);
+    }
+
+    .why-box {
+      width: 100%;
+      margin-top: 14px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .why-box.active {
+      display: flex;
+      animation: fadeSlide 0.25s ease forwards;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .why-text {
+      width: 100%;
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.48;
+      color: var(--ink);
+      background-color: var(--purple-tint);
+      border: 1.5px solid var(--purple);
+      border-left: 5px solid var(--gold);
+      padding: 13px 15px;
+      border-radius: 8px;
+      text-align: left;
+    }
+
+    .why-actions-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .why-sync-note {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--purple);
+      text-align: left;
+    }
+
+    .send-reason-btn {
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--border);
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .send-reason-btn:hover {
+      background: var(--gold-light);
+    }
+
+    .send-reason-btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--border);
+    }
+
+    /* QUIETER SECONDARY ACTIONS BELOW WHY SECTION */
+    .secondary-actions {
+      width: 100%;
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 1.5px solid #E6E1D6;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .secondary-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .quiet-merch-link {
+      width: 100%;
+      background-color: #FAF8F3;
+      color: var(--ink);
+      border: 1.5px solid #C8C1B4;
+      border-radius: 10px;
+      padding: 12px 16px;
       text-decoration: none;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 5px;
-      box-shadow: 3px 3px 0 var(--border);
-      transition: transform 0.1s ease, background-color 0.15s ease;
+      gap: 3px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
-    .big-hub-btn:hover {
-      background-color: var(--purple-dark);
+    .quiet-merch-link:hover {
+      background-color: var(--purple-tint);
+      border-color: var(--purple);
     }
 
-    .big-hub-btn:active {
-      transform: translate(2px, 2px);
-    }
-
-    .big-hub-cheer {
-      font-size: 13.5px;
-      font-weight: 600;
-      line-height: 1.4;
-      color: #F5F1FB;
-      max-width: 420px;
-    }
-
-    .big-hub-title {
-      font-size: 16.5px;
+    .quiet-merch-title {
+      font-size: 14px;
       font-weight: 800;
-      color: #FFD54F;
-      letter-spacing: 0.01em;
+      color: var(--purple);
     }
 
-    .big-hub-sub {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #EDE7F6;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+    .quiet-merch-cheer {
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.38;
+      color: var(--muted);
+      max-width: 410px;
     }
 
     /* TEXT MESSAGE SHARE BOX */
     .sms-box {
       width: 100%;
-      background: var(--gold-light);
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      padding: 13px 14px;
+      background: #FAF8F3;
+      border: 1.5px solid #C8C1B4;
+      border-radius: 10px;
+      padding: 12px 14px;
       text-align: left;
+    }
+
+    .sms-box.synced {
+      background: var(--gold-light);
+      border-color: var(--border);
     }
 
     .sms-box-header {
@@ -699,53 +771,50 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--purple);
+      color: var(--muted);
     }
 
     .shuffle-sms-btn {
       background: #FFFFFF;
       color: var(--ink);
-      border: 1.5px solid var(--border);
+      border: 1.5px solid #C8C1B4;
       border-radius: 999px;
-      padding: 4px 10px;
+      padding: 3px 10px;
       font-family: inherit;
       font-size: 11.5px;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      transition: background-color 0.15s ease, transform 0.1s ease;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
     .shuffle-sms-btn:hover {
-      background: var(--purple-light);
-    }
-
-    .shuffle-sms-btn:active {
-      transform: scale(0.96);
+      background: var(--purple-tint);
+      border-color: var(--purple);
     }
 
     .sms-preview {
-      font-size: 13.5px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 600;
       line-height: 1.4;
       color: var(--ink);
       background: #FFFFFF;
-      border: 1.5px dashed var(--purple);
+      border: 1px dashed #C8C1B4;
       border-radius: 8px;
-      padding: 9px 11px;
+      padding: 8px 10px;
       margin-bottom: 10px;
     }
 
     .share-btn {
       width: 100%;
-      background-color: var(--gold);
+      background-color: #FFFFFF;
       color: var(--ink);
       border: 2px solid var(--border);
       border-radius: 999px;
-      padding: 10px 20px;
-      font-size: 14px;
+      padding: 9px 18px;
+      font-size: 13.5px;
       font-weight: 800;
       cursor: pointer;
       text-decoration: none;
@@ -753,17 +822,11 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      box-shadow: 2px 2px 0 var(--border);
-      transition: transform 0.1s ease, background-color 0.15s ease;
+      transition: background-color 0.15s ease;
     }
 
     .share-btn:hover {
-      background-color: #F4B800;
-    }
-
-    .share-btn:active {
-      transform: translate(1px, 1px);
-      box-shadow: 1px 1px 0 var(--border);
+      background-color: var(--gold-light);
     }
 
     /* SOCIAL LINKS */
@@ -777,25 +840,26 @@
 
     .social-pill {
       flex: 1;
-      min-width: 160px;
-      background: #FFFFFF;
-      color: var(--purple);
-      border: 2px solid var(--purple);
+      min-width: 150px;
+      background: transparent;
+      color: var(--muted);
+      border: 1.5px solid #CFC9BC;
       border-radius: 999px;
-      padding: 9px 14px;
-      font-size: 13px;
-      font-weight: 800;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: background-color 0.15s ease, color 0.15s ease;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
     .social-pill:hover {
-      background: var(--purple);
-      color: #FFFFFF;
+      background: var(--purple-tint);
+      color: var(--purple);
+      border-color: var(--purple);
     }
 
     footer {
@@ -849,6 +913,7 @@
       <!-- STAGE 1: WRAPPED GIFT -->
       <div id="wrappedView">
         <div class="zip-pill">Special Delivery • 60515 + 60516</div>
+        <p class="subhead pre-gift-subhead">There's One Gift That's Pure DG Civic Pride.</p>
 
         <div class="gift-stage" id="giftTrigger" role="button" tabindex="0" aria-label="Open the Christmas package">
           <div class="gift-box-wrap" id="giftBoxWrap">
@@ -885,11 +950,10 @@
         </div>
 
         <h1>All Downers Grove Wants for Christmas...</h1>
-        <p class="subhead">There's One Gift That's Pure DG Civic Pride.</p>
         <button type="button" class="primary-btn" id="openGiftBtn">Open the Present NOW</button>
       </div>
 
-      <!-- STAGE 2: UNWRAPPED OPEN BOX & COPY REVEAL -->
+      <!-- STAGE 2: UNWRAPPED OPEN BOX & PLEDGE REVEAL -->
       <div class="reveal-stage" id="revealView">
         <button type="button" class="zip-pill pride-pill" id="resetGiftBtn" title="Back to wrapped present">
           The Pride of Downers Grove
@@ -934,34 +998,25 @@
 
           <h1>Is a Macho Man Statue at the Main Street Train Station in 2027.</h1>
           <p class="subhead">It is time to celebrate Randy Poffo, Downers Grove North Class of ’71.</p>
-
-          <!-- WHY BUTTON & BOX -->
-          <button type="button" class="primary-btn" id="whyBtn">Why Does Downers Grove Need The Macho Monument?</button>
-
-          <div class="why-box" id="whyBox" aria-live="polite">
-            <p class="why-text" id="whyText"></p>
-          </div>
         </div>
 
-        <hr class="section-divider" />
-
-        <!-- BIG PLEDGE CTA & GOOGLE SHEET FORM -->
+        <!-- PRIMARY CTA: PLEDGE FORM & GOOGLE SHEET TRACKER IN ITS OWN BOX -->
         <section class="pledge-section" aria-label="Macho Man Statue Pledge Tracker">
           <div class="big-pledge-cta">
-            <span class="big-pledge-cta-eyebrow">Help us Make This a Reality</span>
+            <span class="big-pledge-cta-eyebrow">Help Make This a Reality</span>
             <h2>Pledge to Fund the Macho Monument</h2>
           </div>
           <p class="pledge-disclaimer">This is a pledge only. No donations are collected today.</p>
 
           <div class="thermo-wrap">
             <div class="thermo-headline" id="thermoHeadline">$0.00 pledged from 0 pledgers</div>
-            <div class="thermo-call">Help us reach our $50,000.00 fundraising pledge goal</div>
-            <div class="thermo-track" role="progressbar" aria-valuemin="0" aria-valuemax="50000" aria-valuenow="0" id="thermoProgress">
+            <div class="thermo-call">Help us reach our $30,000.00 fundraising pledge goal</div>
+            <div class="thermo-track" role="progressbar" aria-valuemin="0" aria-valuemax="30000" aria-valuenow="0" id="thermoProgress">
               <div class="thermo-fill" id="thermoFill"></div>
             </div>
             <div class="thermo-sub">
-              <span id="thermoPercent">0.0% of $50,000.00 goal</span>
-              <span>Goal: $50,000.00</span>
+              <span id="thermoPercent">0.0% of $30,000.00 goal</span>
+              <span>Goal: $30,000.00</span>
             </div>
           </div>
 
@@ -997,19 +1052,35 @@
           </form>
         </section>
 
-        <!-- SECONDARY ACTIONS BELOW PLEDGE FORM -->
+        <!-- WHY SECTION (UNDER PLEDGE FORM, ABOVE MORE WAYS TO SUPPORT) -->
+        <div class="why-section">
+          <button type="button" class="why-btn" id="whyBtn">Why Does Downers Grove Need The Macho Monument?</button>
+
+          <div class="why-box" id="whyBox" aria-live="polite">
+            <p class="why-text" id="whyText"></p>
+            <div class="why-actions-row">
+              <span class="why-sync-note">Loaded into your group chat text below</span>
+              <button type="button" class="send-reason-btn" id="sendReasonBtn">
+                Text This Reason ↓
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- QUIETER SECONDARY ACTIONS BELOW WHY SECTION -->
         <div class="secondary-actions">
-          <a class="big-hub-btn" href="https://machomonument.com/" target="_blank" rel="noopener">
-            <div class="big-hub-cheer">
+          <div class="secondary-label">More Ways to Support &amp; Share</div>
+
+          <a class="quiet-merch-link" href="https://machomonument.com/" target="_blank" rel="noopener">
+            <div class="quiet-merch-title">Buy a Macho Monument T-Shirt at MachoMonument.com →</div>
+            <div class="quiet-merch-cheer">
               The best way to spread Christmas cheer is buying and wearing a Macho Monument T-Shirt around town.
             </div>
-            <div class="big-hub-title">Buy merch, Back the Movement →</div>
-            <div class="big-hub-sub">Visit MachoMonument.com</div>
           </a>
 
-          <div class="sms-box">
+          <div class="sms-box" id="smsBox">
             <div class="sms-box-header">
-              <span class="sms-box-label">Group Chat Text Message</span>
+              <span class="sms-box-label">Hit Up The Group Chat</span>
               <button type="button" class="shuffle-sms-btn" id="shuffleSmsBtn" title="Shuffle text message">
                 🔀 Shuffle Text
               </button>
@@ -1046,20 +1117,22 @@
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzsf7BZYBWoM6as5p8yqTAcpg6CFnVeBSRLZInAY2ikSxvj-Yma7GHU5_ahzEdH4y4/exec";
-    const GOAL_AMOUNT = 50000;
+    const GOAL_AMOUNT = 30000;
     const pageUrl = "https://alldownerswantsforchristmas.com/";
 
     const reasons = [
-      "Randy Poffo graduated from Downers Grove North in 1971, which legally makes him the greatest Trojan athlete since the invention of the forward pass.",
+      "Angelo never let Randy or Lanny pin him at the Poffo family Feats of Strength on Festivus in Downers Grove, and a bronze monument is the only thing tough enough to carry that legacy onto Main Street.",
+      
       "Forget the Rockefeller Center tree. Nothing says holiday magic like 7 feet of bronze fringe glistening under the Main Street Christmas lights.",
       "Milwaukee has the Bronze Fonz and Oklahoma has a giant Leg Lamp. Downers Grove deserves a bronze Randy Savage.",
       "Eggnog is fine, but the cream always rises to the top.",
-      "He sees you when you're sleeping, he knows when you're awake, and he knows you'll get a flying elbow instead of coal if you’re on the naughty list.",
+      "Legend has it Angelo never let Randy or Lanny pin him at the Poffo family Feats of Strength on Festivus in Downers Grove.  That's why the statue has to be cast in heavy bronze.",
+      
       "Hinsdale has historic plaques. Downers Grove needs a statue of the guy who body-slammed Ricky 'The Dragon' Steamboat.",
-      "Rudolph has a shiny nose, but Macho Man has bronze wraparound sunglasses that reflect the Tivoli marquee.",
-      "The Ghost of Christmas Past already visited Downers Grove North Class of ’71, and he said 'Why isn't there a Macho Monument yet'.",
+      
+      "The Ghost of Christmas Past already visited Downers Grove, and he said 'Why isn't there a Macho Monument yet'.",
       "Property values within a three-block radius of Main Street go up 12% the second the monument goes up.",
-      "He made a list, he checked it twice, and Naperville still doesn't have a single former Intercontinental Champion."
+      
     ];
 
     const smsMessages = [
@@ -1084,6 +1157,8 @@
     const whyBtn = document.getElementById("whyBtn");
     const whyBox = document.getElementById("whyBox");
     const whyText = document.getElementById("whyText");
+    const sendReasonBtn = document.getElementById("sendReasonBtn");
+    const smsBox = document.getElementById("smsBox");
     const smsPreview = document.getElementById("smsPreview");
     const shareBtn = document.getElementById("shareBtn");
     const shuffleSmsBtn = document.getElementById("shuffleSmsBtn");
@@ -1118,17 +1193,22 @@
       return copy;
     }
 
-    function applySmsMessage(msg) {
+    function applySmsMessage(msg, isSyncedWithWhy = false) {
       lastSms = msg;
       smsPreview.textContent = msg;
       shareBtn.href = `sms:?&body=${encodeURIComponent(msg)}`;
+      smsBox.classList.toggle("synced", isSyncedWithWhy);
+    }
+
+    function buildReasonSms(reason) {
+      return `${reason} Unwrap Downers Grove's Christmas wish: ${pageUrl} 🎅✨`;
     }
 
     function shuffleSmsMessage() {
       if (smsDeck.length === 0) {
         smsDeck = buildShuffledList(smsMessages, lastSms);
       }
-      applySmsMessage(smsDeck.pop());
+      applySmsMessage(smsDeck.pop(), false);
     }
 
     function formatCurrency(num) {
@@ -1148,7 +1228,7 @@
 
       thermoHeadline.textContent = `${formatCurrency(currentTotal)} pledged from ${currentCount} ${pledgerLabel}`;
       thermoFill.style.width = `${pct.toFixed(2)}%`;
-      thermoPercent.textContent = `${pct.toFixed(1)}% of $50,000.00 goal`;
+      thermoPercent.textContent = `${pct.toFixed(1)}% of $30,000.00 goal`;
       thermoProgress.setAttribute("aria-valuenow", currentTotal.toFixed(2));
     }
 
@@ -1278,6 +1358,7 @@
       wrappedView.classList.remove("hidden");
       whyBox.classList.remove("active");
       whyBtn.textContent = "Why Does Downers Grove Need The Macho Monument?";
+      applySmsMessage(smsMessages[0], false);
     }
 
     function nextReason() {
@@ -1289,11 +1370,19 @@
       whyText.textContent = pick;
       whyBox.classList.add("active");
       whyBtn.textContent = "Why else?";
+      applySmsMessage(buildReasonSms(pick), true);
+    }
+
+    function jumpToGroupChatWithReason() {
+      if (lastShown) {
+        applySmsMessage(buildReasonSms(lastShown), true);
+      }
+      smsBox.scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
     deck = buildShuffledList(reasons, "");
     smsDeck = buildShuffledList(smsMessages, smsMessages[0]);
-    applySmsMessage(smsMessages[0]);
+    applySmsMessage(smsMessages[0], false);
     loadPledgeTotals();
 
     openGiftBtn.addEventListener("click", unwrapGift);
@@ -1306,6 +1395,7 @@
     });
     resetGiftBtn.addEventListener("click", resetGift);
     whyBtn.addEventListener("click", nextReason);
+    sendReasonBtn.addEventListener("click", jumpToGroupChatWithReason);
     shuffleSmsBtn.addEventListener("click", shuffleSmsMessage);
     shareBtn.addEventListener("click", () => {
       setTimeout(shuffleSmsMessage, 250);
