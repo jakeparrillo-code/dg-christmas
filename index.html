@@ -233,7 +233,7 @@
       font-weight: 700;
     }
 
-    /* STAGE 2: UNWRAPPED STATUE REVEAL */
+    /* STAGE 2: UNWRAPPED OPEN BOX REVEAL */
     .reveal-stage {
       display: none;
       flex-direction: column;
@@ -256,24 +256,28 @@
       font-weight: 800;
       color: var(--purple);
       letter-spacing: -0.015em;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    .statue-frame {
-      width: 100%;
-      max-width: 320px;
-      border-radius: 12px;
-      border: 2.5px solid var(--purple);
-      padding: 0;
-      margin-bottom: 16px;
-      box-shadow: 3px 3px 0 var(--gold);
-      overflow: hidden;
+    .open-box-wrap {
+      position: relative;
+      width: 230px;
+      height: 215px;
+      margin: 2px 0 14px;
     }
 
-    .statue-frame img {
-      width: 100%;
-      height: auto;
-      display: block;
+    .open-box-lid {
+      transform-origin: 42px 84px;
+      animation: lidPopFloat 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes lidPopFloat {
+      0% {
+        transform: translate(0, 26px) rotate(0deg);
+      }
+      100% {
+        transform: translate(-12px, -8px) rotate(-18deg);
+      }
     }
 
     h1 {
@@ -875,7 +879,7 @@
         <button type="button" class="primary-btn" id="openGiftBtn">Open the Present NOW</button>
       </div>
 
-      <!-- STAGE 2: UNWRAPPED REVEAL -->
+      <!-- STAGE 2: UNWRAPPED OPEN BOX & COPY REVEAL -->
       <div class="reveal-stage" id="revealView">
         <button type="button" class="zip-pill pride-pill" id="resetGiftBtn" title="Back to wrapped present">
           The Pride of Downers Grove
@@ -883,12 +887,46 @@
 
         <p class="reveal-kicker">All Downers Grove wants for Christmas...</p>
 
-        <div class="statue-frame">
-          <img
-            src="macho-statue.png"
-            alt="Bronze statue of Randy Macho Man Savage wearing a cowboy hat, sunglasses, and Santa hat in Downers Grove"
-            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 320 260%22%3E%3Crect width=%22320%22 height=%22260%22 fill=%22%23F5F1FB%22/%3E%3Crect x=%2295%22 y=%22205%22 width=%22130%22 height=%2245%22 rx=%226%22 fill=%22%234B2E83%22 stroke=%22%23111111%22 stroke-width=%223%22/%3E%3Ctext x=%22160%22 y=%22232%22 font-family=%22sans-serif%22 font-size=%2212%22 font-weight=%22800%22 fill=%22%23E5A900%22 text-anchor=%22middle%22%3ERANDY POFFO • DGN ’71%3C/text%3E%3Cpath d=%22M115 205 L122 128 C122 112 138 104 160 104 C182 104 198 112 198 128 L205 205 Z%22 fill=%22%238C6239%22 stroke=%22%23111111%22 stroke-width=%223%22/%3E%3Ccircle cx=%22160%22 cy=%2276%22 r=%2224%22 fill=%22%23A67846%22 stroke=%22%23111111%22 stroke-width=%223%22/%3E%3Crect x=%22141%22 y=%2268%22 width=%2238%22 height=%2211%22 rx=%223%22 fill=%22%23111111%22/%3E%3Cline x1=%22144%22 y1=%2271%22 x2=%22156%22 y2=%2271%22 stroke=%22%23E5A900%22 stroke-width=%222%22/%3E%3Cline x1=%22164%22 y1=%2271%22 x2=%22176%22 y2=%2271%22 stroke=%22%23E5A900%22 stroke-width=%222%22/%3E%3Cpath d=%22M120 56 C135 62 185 62 200 56 L186 38 L134 38 Z%22 fill=%22%238C6239%22 stroke=%22%23111111%22 stroke-width=%223%22/%3E%3Cpath d=%22M142 38 L162 14 L178 38 Z%22 fill=%22%23B42318%22 stroke=%22%23111111%22 stroke-width=%222.5%22/%3E%3Ccircle cx=%22162%22 cy=%2212%22 r=%225%22 fill=%22%23FFFFFF%22 stroke=%22%23111111%22 stroke-width=%222%22/%3E%3C/svg%3E';"
-          />
+        <!-- Opened Gift Box Illustration (Lid & Gold Bow Popped Off, No Statue Image) -->
+        <div class="open-box-wrap" aria-hidden="true">
+          <svg viewBox="0 0 240 220" width="230" height="215" fill="none" xmlns="http://www.w3.org/2000/svg" style="overflow: visible;">
+            <!-- Ground Shadow -->
+            <ellipse cx="112" cy="204" rx="76" ry="9" fill="#111111" fill-opacity="0.12" />
+
+            <!-- Open Box Interior -->
+            <polygon points="36,96 188,96 174,80 50,80" fill="#2A174D" stroke="#111111" stroke-width="4" stroke-linejoin="round" />
+            <line x1="50" y1="80" x2="50" y2="96" stroke="#111111" stroke-width="3.5" />
+            <line x1="174" y1="80" x2="174" y2="96" stroke="#111111" stroke-width="3.5" />
+
+            <!-- Box Base -->
+            <rect x="36" y="96" width="152" height="102" rx="10" fill="#4B2E83" stroke="#111111" stroke-width="4" />
+
+            <!-- Subtle Knit Pattern Dots on Box -->
+            <circle cx="58" cy="120" r="2.5" fill="#7E57C2" />
+            <circle cx="58" cy="176" r="2.5" fill="#7E57C2" />
+            <circle cx="166" cy="120" r="2.5" fill="#7E57C2" />
+
+            <!-- Vertical Gold Ribbon -->
+            <rect x="98" y="96" width="28" height="102" fill="#E5A900" stroke="#111111" stroke-width="3.5" />
+            <!-- Horizontal Gold Ribbon -->
+            <rect x="36" y="136" width="152" height="24" fill="#E5A900" stroke="#111111" stroke-width="3.5" />
+
+            <!-- Popped-Off Lid & Gold Bow -->
+            <g class="open-box-lid">
+              <!-- Ribbon Bow Loops -->
+              <path d="M112 42 C90 12, 56 14, 64 36 C69 46, 94 44, 112 42 Z" fill="#E5A900" stroke="#111111" stroke-width="4" stroke-linejoin="round" />
+              <path d="M112 42 C134 12, 168 14, 160 36 C155 46, 130 44, 112 42 Z" fill="#E5A900" stroke="#111111" stroke-width="4" stroke-linejoin="round" />
+              <!-- Box Lid -->
+              <rect x="28" y="42" width="168" height="28" rx="7" fill="#5D3A9B" stroke="#111111" stroke-width="4" />
+              <rect x="98" y="42" width="28" height="28" fill="#E5A900" stroke="#111111" stroke-width="3.5" />
+              <!-- Bow Center Knot -->
+              <rect x="101" y="32" width="22" height="18" rx="6" fill="#FFD54F" stroke="#111111" stroke-width="3.5" />
+            </g>
+          </svg>
+          <div class="gift-tag" style="right: -8px; bottom: 20px;">
+            <strong>To: Downers Grove</strong>
+            <span>From: The North Pole</span>
+          </div>
         </div>
 
         <h1>Is a Macho Man Statue at the Main Street Train Station in 2027.</h1>
@@ -1023,8 +1061,7 @@
     const smsMessages = [
       `See what Downers Grove wants for Christmas. Click to open the present. ${pageUrl} 🎅✨`,
       `Special holiday delivery for 60515 & 60516! Unwrap Downers Grove's Christmas wish right here: ${pageUrl} 🎅✨`,
-      `Don't let Naperville open this first—see what Downers Grove wants under the tree this year: ${pageUrl} 🎅✨`,
-      `Oooooh yeah, Santa made an early stop in downtown Downers Grove! Tap to open the gift: ${pageUrl} 🎅✨`,
+  
       `The cream always rises to the top of the Christmas tree. Unwrap Downers Grove's holiday gift: ${pageUrl} 🎅✨`
     ];
 
@@ -1237,7 +1274,7 @@
       revealView.classList.remove("active");
       wrappedView.classList.remove("hidden");
       whyBox.classList.remove("active");
-      whyBtn.textContent = "Why Does Downers Grove Need The Macho Monument.";
+      whyBtn.textContent = "Why Does Downers Grove Need The Macho Monument?";
     }
 
     function nextReason() {
