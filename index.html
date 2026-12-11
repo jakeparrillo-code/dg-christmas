@@ -949,7 +949,7 @@
           </div>
         </div>
 
-        <h1>All Downers Grove Wants for Christmas...</h1>
+        <h1>All Downers Grove Wants for Christmas is...</h1>
         <button type="button" class="primary-btn" id="openGiftBtn">Open the Present NOW</button>
       </div>
 
@@ -960,7 +960,7 @@
         </button>
 
         <div class="punchline-hero">
-          <p class="reveal-kicker">All Downers Grove wants for Christmas...</p>
+          <p class="reveal-kicker">All Downers Grove wants for Christmas is...</p>
 
           <div class="open-box-wrap" aria-hidden="true">
             <svg viewBox="0 0 240 220" width="196" height="176" fill="none" xmlns="http://www.w3.org/2000/svg" style="overflow: visible;">
@@ -996,7 +996,7 @@
             </svg>
           </div>
 
-          <h1>Is a Macho Man Statue at the Main Street Train Station in 2027.</h1>
+          <h1>A Macho Man Statue at the Main Street Train Station in 2027.</h1>
           <p class="subhead">Celebrate Randy Poffo, the Pride of Downers Grove.</p>
         </div>
 
@@ -1009,7 +1009,7 @@
           <p class="pledge-disclaimer">This is a pledge only. No donations are collected today.</p>
 
           <div class="thermo-wrap">
-            <div class="thermo-headline" id="thermoHeadline">$0.00 pledged from 0 pledgers</div>
+            <div class="thermo-headline" id="thermoHeadline">$0.00 pledged from 0 supporters</div>
             <div class="thermo-call">Help us reach our $30,000.00 fundraising pledge goal</div>
             <div class="thermo-track" role="progressbar" aria-valuemin="0" aria-valuemax="30000" aria-valuenow="0" id="thermoProgress">
               <div class="thermo-fill" id="thermoFill"></div>
@@ -1224,7 +1224,7 @@
       currentTotal = Math.max(0, Number(total) || 0);
       currentCount = Math.max(0, Number(count) || 0);
       const pct = Math.min(100, (currentTotal / GOAL_AMOUNT) * 100);
-      const pledgerLabel = currentCount === 1 ? "pledger" : "pledgers";
+      const pledgerLabel = currentCount === 1 ? "supporter" : "supporters";
 
       thermoHeadline.textContent = `${formatCurrency(currentTotal)} pledged from ${currentCount} ${pledgerLabel}`;
       thermoFill.style.width = `${pct.toFixed(2)}%`;
