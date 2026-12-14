@@ -21,7 +21,7 @@ On a normal December in Downers Grove, Illinois (ZIP codes `60515` and `60516`),
 
 This website proposes something far more serious: **a bronze statue of Randy "Macho Man" Savage on the Northside of the Main Street Train Station in 2027**, backed by non-binding fundraising pledges.
 
-## How Silly Did This Build Get?
+## How Did Silly Thing Get Built?
 
 A non-exhaustive log of the completely reasonable engineering decisions behind a website about a holiday wrestling statue:
 
