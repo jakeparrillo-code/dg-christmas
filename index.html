@@ -86,7 +86,7 @@
       width: 100%;
       background: linear-gradient(180deg, #07130d 0%, #0d2219 100%);
       border-bottom: 4px solid var(--ink);
-      padding: 10px 8px 14px;
+      padding: 8px 8px 12px;
       display: flex;
       justify-content: center;
       gap: 18px;
@@ -97,7 +97,7 @@
     .lights-bar::before {
       content: "";
       position: absolute;
-      top: 10px;
+      top: 8px;
       left: 0;
       right: 0;
       height: 4px;
@@ -106,7 +106,7 @@
 
     .bulb {
       width: 14px;
-      height: 18px;
+      height: 16px;
       position: relative;
       z-index: 1;
       border: 2px solid var(--ink);
@@ -203,7 +203,7 @@
       z-index: 2;
       max-width: 720px;
       margin: 0 auto;
-      padding: 24px 16px 48px;
+      padding: 20px 16px 48px;
     }
 
     /* 16-Bit Beveled Arcade Card */
@@ -215,8 +215,8 @@
         inset 3px 3px 0 rgba(255, 255, 255, 0.16),
         inset -3px -3px 0 rgba(0, 0, 0, 0.38),
         0 8px 0 var(--ink);
-      padding: 24px 20px;
-      margin-bottom: 26px;
+      padding: 22px 20px;
+      margin-bottom: 22px;
       position: relative;
     }
 
@@ -236,13 +236,13 @@
       font-family: 'Press Start 2P', monospace;
       font-size: 10px;
       letter-spacing: 0.5px;
-      padding: 9px 15px;
+      padding: 8px 14px;
       border: 3px solid var(--ink);
       border-radius: 4px;
       box-shadow:
         inset 2px 2px 0 rgba(255, 255, 255, 0.28),
         0 4px 0 var(--ink);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       text-transform: uppercase;
       cursor: pointer;
       transition: transform 0.1s ease, filter 0.1s ease;
@@ -271,7 +271,7 @@
       box-shadow:
         inset 2px 2px 0 rgba(255, 255, 255, 0.55),
         0 4px 0 var(--ink);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       text-transform: uppercase;
     }
 
@@ -293,7 +293,7 @@
     }
 
     .hero.is-opened .hero-title {
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
 
     .hero-sub {
@@ -306,17 +306,17 @@
     /* Post-Click Big Bold Animated Reveal Headline Below Present */
     .reveal-title-below {
       font-family: 'Press Start 2P', monospace;
-      font-size: clamp(17px, 4.6vw, 27px);
+      font-size: clamp(16px, 4.4vw, 26px);
       font-weight: 900;
-      line-height: 1.45;
+      line-height: 1.42;
       letter-spacing: 0.5px;
       text-transform: uppercase;
       color: var(--gold);
       background: linear-gradient(180deg, #102a1f 0%, var(--card-deep) 100%);
       border: 4px solid var(--gold);
       border-radius: 6px;
-      padding: 16px 14px;
-      margin-top: 10px;
+      padding: 14px 12px;
+      margin-top: 8px;
       text-shadow:
         3px 3px 0 var(--ink),
         -1px -1px 0 var(--ink);
@@ -332,41 +332,10 @@
     .reveal-title-below .statue-highlight {
       color: var(--snow);
       display: block;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       text-shadow:
         3px 3px 0 var(--red-dark),
         5px 5px 0 var(--ink);
-    }
-
-    /* Tap-Again Audio Prompt Badge */
-    .tap-audio-hint {
-      display: inline-block;
-      margin-top: 8px;
-      margin-bottom: 2px;
-      padding: 6px 12px;
-      background: var(--card-deep);
-      border: 2px solid rgba(255, 212, 71, 0.65);
-      border-radius: 4px;
-      box-shadow: 0 3px 0 var(--ink);
-      font-family: 'Press Start 2P', monospace;
-      font-size: 9px;
-      line-height: 1.4;
-      letter-spacing: 0.4px;
-      color: var(--gold-bright);
-      text-transform: uppercase;
-      cursor: pointer;
-      animation: hintBlink 1.3s ease-in-out infinite alternate;
-    }
-
-    @keyframes hintBlink {
-      0% {
-        opacity: 0.78;
-        transform: scale(0.99);
-      }
-      100% {
-        opacity: 1;
-        transform: scale(1.02);
-      }
     }
 
     @keyframes revealPopIn {
@@ -413,7 +382,7 @@
     }
 
     .hero.is-opened .gift-stage {
-      margin: 0 auto 2px;
+      margin: 0 auto;
     }
 
     .gift-stage:hover {
@@ -442,11 +411,11 @@
       50% { transform: translateY(-6px); }
     }
 
-    /* Wider Open Box + Emerging Macho Santa Reveal (No Top Lid + More Pixel Squares) */
+    /* Wider Open Box + Emerging Macho Santa Reveal */
     .open-reveal-stage {
       position: relative;
       width: 315px;
-      height: 300px;
+      height: 290px;
       margin: 0 auto;
     }
 
@@ -463,17 +432,21 @@
 
     .macho-emerge-wrap {
       position: absolute;
-      bottom: 94px;
+      bottom: 92px;
       left: 50%;
       transform: translateX(-50%);
       width: 245px;
       z-index: 2;
       pointer-events: none;
-      animation: machoRise16 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation:
+        machoRise16 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+        machoIdleHop 2.2s steps(2) 1.4s infinite;
     }
 
     .macho-emerge-wrap.sound-tap-bounce {
-      animation: machoTapBounce 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      animation:
+        machoTapBounce 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        machoIdleHop 2.2s steps(2) 0.5s infinite;
     }
 
     .macho-emerge-img {
@@ -500,10 +473,53 @@
       }
     }
 
+    @keyframes machoIdleHop {
+      0%, 82%, 100% {
+        transform: translate(-50%, 0) scale(1);
+      }
+      90% {
+        transform: translate(-50%, -7px) scale(1.03);
+      }
+    }
+
     @keyframes machoTapBounce {
       0% { transform: translate(-50%, 0) scale(1); }
-      45% { transform: translate(-50%, -10px) scale(1.05); }
+      45% { transform: translate(-50%, -12px) scale(1.06); }
       100% { transform: translate(-50%, 0) scale(1); }
+    }
+
+    /* Floating 16-Bit Sound Equalizer Cue Next to Macho Santa (Zero Extra Height) */
+    .audio-eq-badge {
+      position: absolute;
+      top: 18px;
+      right: 12px;
+      z-index: 5;
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 24px;
+      padding: 4px 6px;
+      background: var(--card-deep);
+      border: 2px solid var(--gold);
+      border-radius: 4px;
+      box-shadow: 0 3px 0 var(--ink);
+      pointer-events: none;
+    }
+
+    .audio-eq-badge span {
+      display: block;
+      width: 4px;
+      background: var(--gold);
+      animation: eqDance 0.7s steps(2) infinite alternate;
+    }
+
+    .audio-eq-badge span:nth-child(1) { height: 7px; animation-delay: 0s; }
+    .audio-eq-badge span:nth-child(2) { height: 14px; animation-delay: 0.2s; background: var(--green-bright); }
+    .audio-eq-badge span:nth-child(3) { height: 10px; animation-delay: 0.4s; background: var(--red-bright); }
+
+    @keyframes eqDance {
+      0% { transform: scaleY(0.45); }
+      100% { transform: scaleY(1.1); }
     }
 
     .box-front-svg {
@@ -535,50 +551,69 @@
       100% { transform: translateY(-3px); opacity: 1; }
     }
 
-    /* Tighter Mobile Spacing Around Reveal & Macho Santa */
+    /* Tighter Mobile Spacing So "Help Make This a Reality" Sits Above the Fold */
     @media (max-width: 560px) {
+      .wrap {
+        padding: 12px 12px 36px;
+      }
+
       .card-16 {
-        padding: 18px 14px;
+        padding: 14px 12px;
+        margin-bottom: 14px;
       }
 
       .hero.is-opened .delivery-pill {
-        margin-bottom: 10px;
+        margin-bottom: 8px;
+        padding: 7px 12px;
+        font-size: 9px;
       }
 
       .hero.is-opened .hero-title {
+        font-size: 14px;
+        line-height: 1.35;
         margin-bottom: 0;
       }
 
       .hero.is-opened .gift-stage {
-        margin: -6px auto 0;
+        margin: -8px auto 0;
       }
 
       .open-reveal-stage {
-        width: 280px;
-        height: 260px;
+        width: 265px;
+        height: 228px;
       }
 
       .box-back-svg,
       .box-front-svg {
-        width: 232px;
-        height: 232px;
+        width: 218px;
+        height: 218px;
       }
 
       .macho-emerge-wrap {
-        bottom: 82px;
-        width: 214px;
+        bottom: 76px;
+        width: 196px;
       }
 
-      .tap-audio-hint {
-        font-size: 8px;
-        padding: 5px 10px;
-        margin-top: 6px;
+      .audio-eq-badge {
+        top: 14px;
+        right: 10px;
       }
 
       .reveal-title-below {
-        margin-top: 8px;
-        padding: 13px 10px;
-        font-size: clamp(16px, 5vw, 22px);
+        margin-top: 4px;
+        padding: 10px 8px;
+        font-size: clamp(14px, 4.4vw, 18px);
+        line-height: 1.38;
+      }
+
+      .reveal-title-below .statue-highlight {
+        margin-bottom: 3px;
+      }
+
+      .gold-pill {
+        margin-bottom: 10px;
+        padding: 7px 12px;
+        font-size: 9px;
       }
     }
 
@@ -837,7 +872,7 @@
 
     /* Lore Shuffle Section */
     .lore-shuffle-wrap {
-      margin-bottom: 26px;
+      margin-bottom: 22px;
       text-align: center;
     }
 
@@ -998,7 +1033,14 @@
         </svg>
 
         <!-- WIDER OPEN 16-BIT GIFT BOX (NO LID) + MACHO SANTA + PIXEL SQUARES -->
-        <div id="openRevealStage" class="open-reveal-stage hidden" title="Tap Macho Santa for more audio!">
+        <div id="openRevealStage" class="open-reveal-stage hidden" title="Tap Macho Santa for more soundbites!">
+          <!-- Floating 16-Bit Equalizer Cue (Zero Extra Vertical Space) -->
+          <div class="audio-eq-badge" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+
           <!-- Wider Back Interior Wall of Box (behind torso) -->
           <svg class="box-back-svg" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
             <rect x="4" y="21" width="40" height="8" fill="#4f0a0a"/>
@@ -1055,13 +1097,6 @@
       <div>
         <button type="button" class="btn-16" id="openBtn">
           Tap to Open the Present
-        </button>
-      </div>
-
-      <!-- Tap-Again Audio Hint Indicator (Shown After Reveal) -->
-      <div>
-        <button type="button" class="tap-audio-hint hidden" id="tapAudioHint">
-          🔊 Tap Macho Santa Again for More Wisdom
         </button>
       </div>
 
@@ -1359,7 +1394,6 @@
         document.getElementById("closedBoxSvg").classList.add("hidden");
         document.getElementById("openRevealStage").classList.remove("hidden");
         document.getElementById("openBtn").classList.add("hidden");
-        document.getElementById("tapAudioHint").classList.remove("hidden");
         document.getElementById("revealTitleBelow").classList.remove("hidden");
         document.getElementById("revealedContent").classList.remove("hidden");
       } else {
@@ -1393,7 +1427,6 @@
       document.getElementById("closedBoxSvg").classList.remove("hidden");
       document.getElementById("openRevealStage").classList.add("hidden");
       document.getElementById("openBtn").classList.remove("hidden");
-      document.getElementById("tapAudioHint").classList.add("hidden");
       document.getElementById("revealTitleBelow").classList.add("hidden");
       document.getElementById("revealedContent").classList.add("hidden");
 
@@ -1408,7 +1441,6 @@
 
     document.getElementById("homePillBtn").addEventListener("click", resetToHome);
     document.getElementById("openBtn").addEventListener("click", handleGiftInteraction);
-    document.getElementById("tapAudioHint").addEventListener("click", handleGiftInteraction);
     document.getElementById("giftStage").addEventListener("click", handleGiftInteraction);
     document.getElementById("giftStage").addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " ") {
