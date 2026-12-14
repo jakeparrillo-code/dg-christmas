@@ -310,10 +310,10 @@
     /* Post-Click Big Bold Animated Reveal Headline Below Present */
     .reveal-title-below {
       font-family: 'Press Start 2P', monospace;
-      font-size: clamp(16px, 4.4vw, 26px);
+      font-size: clamp(14px, 3.6vw, 21px);
       font-weight: 900;
-      line-height: 1.42;
-      letter-spacing: 0.5px;
+      line-height: 1.48;
+      letter-spacing: 0.4px;
       text-transform: uppercase;
       color: var(--gold);
       background: linear-gradient(180deg, #102a1f 0%, var(--card-deep) 100%);
@@ -342,22 +342,47 @@
         5px 5px 0 var(--ink);
     }
 
-    /* Clickable Asterisk Link on Revealed Headline */
+    /* Keep 2027. and the clickable * glued together on the same line */
+    .year-asterisk-group {
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    /* Pulsing Clickable Asterisk Link */
     .asterisk-link {
       display: inline-block;
-      color: var(--red-bright);
+      color: var(--gold-bright);
       text-decoration: none;
-      padding: 0 3px;
-      margin-left: 1px;
+      padding: 0 2px;
+      margin-left: 2px;
       cursor: pointer;
-      transition: transform 0.12s ease, color 0.12s ease;
+      transform-origin: center;
+      animation: asteriskPulse 1.3s ease-in-out infinite;
     }
 
     .asterisk-link:hover,
     .asterisk-link:focus-visible {
-      color: var(--gold-bright);
-      transform: scale(1.2) translateY(-2px);
+      color: #ffffff;
+      animation: none;
+      transform: scale(1.28) translateY(-2px);
       outline: none;
+    }
+
+    @keyframes asteriskPulse {
+      0%, 100% {
+        transform: scale(1) translateY(0);
+        color: var(--gold);
+        text-shadow:
+          2px 2px 0 var(--ink),
+          0 0 6px rgba(255, 212, 71, 0.45);
+      }
+      50% {
+        transform: scale(1.24) translateY(-2px);
+        color: #ffffff;
+        text-shadow:
+          2px 2px 0 var(--ink),
+          0 0 16px rgba(255, 240, 153, 0.95);
+      }
     }
 
     @keyframes revealPopIn {
@@ -624,8 +649,8 @@
       .reveal-title-below {
         margin-top: 4px;
         padding: 10px 8px;
-        font-size: clamp(14px, 4.4vw, 18px);
-        line-height: 1.38;
+        font-size: clamp(13px, 4vw, 17px);
+        line-height: 1.42;
       }
 
       .reveal-title-below .statue-highlight {
@@ -1203,7 +1228,7 @@
       <!-- Post-Click Big Bold Animated Reveal Headline Below Present -->
       <h2 class="reveal-title-below hidden" id="revealTitleBelow">
         <span class="statue-highlight">A Macho Man Statue</span>
-        at the Main Street Train Station in 2027.<a href="#sillyFootnote" class="asterisk-link" id="asteriskLink" title="Read the fine print">*</a>
+        at the Main Street Train Station in <span class="year-asterisk-group">2027.<a href="#sillyFootnote" class="asterisk-link" id="asteriskLink" title="Tap the asterisk for the fine print">*</a></span>
       </h2>
     </section>
 
