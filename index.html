@@ -940,12 +940,21 @@
       white-space: nowrap;
     }
   </style>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NH8D55Q6"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
+
+  <!-- Google Analytics 4 (G-DEYZPT3RYG) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DEYZPT3RYG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag("js", new Date());
+    gtag("config", "G-DEYZPT3RYG");
+
+    function trackGaEvent(eventName, params) {
+      if (typeof gtag === "function") {
+        gtag("event", eventName, params || {});
+      }
+    }
+  </script>
 </head>
 <body>
 
@@ -1393,6 +1402,11 @@
         playAudioClip(audioIndex);
         dropLightningBolts();
 
+        trackGaEvent("present_opened", {
+          event_category: "engagement",
+          event_label: "hero_gift_box"
+        });
+
         document.getElementById("heroSection").classList.add("is-opened");
         document.getElementById("heroSub").classList.add("hidden");
         document.getElementById("giftStage").classList.remove("bounce-idle");
@@ -1406,6 +1420,12 @@
         audioIndex = (audioIndex + 1) % audioPlaylist.length;
         playAudioClip(audioIndex);
         dropLightningBolts();
+
+        trackGaEvent("macho_sound_tap", {
+          event_category: "engagement",
+          clip_index: audioIndex,
+          clip_file: audioPlaylist[audioIndex]
+        });
 
         const machoWrap = document.getElementById("machoEmergeWrap");
         machoWrap.classList.remove("sound-tap-bounce");
@@ -1465,6 +1485,11 @@
       document.getElementById("loreBody").textContent = loreDeck[loreIndex];
       document.getElementById("loreCard").classList.remove("hidden");
       this.textContent = "Why Else?";
+
+      trackGaEvent("lore_shuffled", {
+        event_category: "engagement",
+        lore_index: loreIndex
+      });
     });
 
     // Group Chat Shuffle Mode
@@ -1477,6 +1502,18 @@
     document.getElementById("shuffleSmsBtn").addEventListener("click", function () {
       smsIndex = (smsIndex + 1) % smsTemplates.length;
       setSmsMessage(smsIndex);
+
+      trackGaEvent("group_chat_shuffled", {
+        event_category: "engagement",
+        sms_index: smsIndex
+      });
+    });
+
+    document.getElementById("smsShareBtn").addEventListener("click", function () {
+      trackGaEvent("group_chat_shared", {
+        event_category: "engagement",
+        sms_index: smsIndex
+      });
     });
 
     // Copy Link Button
@@ -1489,6 +1526,7 @@
       } catch (err) {
         btn.textContent = pageUrl;
       }
+      trackGaEvent("link_copied", { event_category: "engagement" });
     });
 
     // Pledge Form Submission
@@ -1526,6 +1564,12 @@
         status.textContent = "OH YEAH! Thank you, " + payload.name + "—your " + formatUSD(payload.amount) + " pledge ($0 due today) is locked in!";
         status.classList.remove("hidden");
         document.getElementById("pledgeForm").reset();
+
+        trackGaEvent("pledge_submitted", {
+          event_category: "pledge",
+          pledge_amount: payload.amount,
+          currency: "USD"
+        });
       } catch (err) {
         status.textContent = "Something glitched—please try submitting your pledge again.";
         status.classList.remove("hidden");
