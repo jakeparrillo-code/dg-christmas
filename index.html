@@ -50,6 +50,10 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       background-color: var(--bg-night);
       background-image:
@@ -336,6 +340,24 @@
       text-shadow:
         3px 3px 0 var(--red-dark),
         5px 5px 0 var(--ink);
+    }
+
+    /* Clickable Asterisk Link on Revealed Headline */
+    .asterisk-link {
+      display: inline-block;
+      color: var(--red-bright);
+      text-decoration: none;
+      padding: 0 3px;
+      margin-left: 1px;
+      cursor: pointer;
+      transition: transform 0.12s ease, color 0.12s ease;
+    }
+
+    .asterisk-link:hover,
+    .asterisk-link:focus-visible {
+      color: var(--gold-bright);
+      transform: scale(1.2) translateY(-2px);
+      outline: none;
     }
 
     @keyframes revealPopIn {
@@ -969,7 +991,7 @@
       gap: 12px;
     }
 
-    /* Footer */
+    /* Footer & Clickable Asterisk Footnote */
     footer {
       text-align: center;
       padding-top: 8px;
@@ -982,6 +1004,24 @@
       color: var(--gold);
       text-decoration: underline;
       white-space: nowrap;
+    }
+
+    .silly-footnote {
+      margin-top: 16px;
+      padding: 12px 14px;
+      background: var(--card-deep);
+      border: 3px solid #285741;
+      border-radius: 5px;
+      box-shadow: 0 4px 0 var(--ink);
+      font-size: 19px;
+      line-height: 1.38;
+      color: #cde3d8;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .silly-footnote.footnote-flash {
+      border-color: var(--gold);
+      box-shadow: 0 4px 0 var(--ink), 0 0 18px rgba(255, 212, 71, 0.55);
     }
   </style>
 
@@ -1163,7 +1203,7 @@
       <!-- Post-Click Big Bold Animated Reveal Headline Below Present -->
       <h2 class="reveal-title-below hidden" id="revealTitleBelow">
         <span class="statue-highlight">A Macho Man Statue</span>
-        at the Main Street Train Station in 2027.
+        at the Main Street Train Station in 2027.<a href="#sillyFootnote" class="asterisk-link" id="asteriskLink" title="Read the fine print">*</a>
       </h2>
     </section>
 
@@ -1268,7 +1308,7 @@
       <section class="card-16 red-accent">
         <h2 class="section-title">📣 Follow the Macho Movement</h2>
         <p class="meter-note">
-         New York has The Statue of Liberty. Downers Grove needs a monument honoring Macho Man Randy Savage. Join the Cause:
+          Track the bronze elbow drop before Naperville figures out how to spell "Macho":
         </p>
 
         <div class="social-row">
@@ -1309,6 +1349,10 @@
         A holiday project from the <a href="https://machomonument.com" target="_blank" rel="noopener">Macho Monument Movement</a><br />
         in Downers Grove, IL.
       </p>
+
+      <div class="silly-footnote hidden" id="sillyFootnote">
+        *Of course, we also want world peace, no kids to go hungry, a chicken in every pot, and goodwill toward men—we are just having a little fun with this.
+      </div>
     </footer>
   </main>
 
@@ -1507,6 +1551,7 @@
         document.getElementById("openBtn").classList.add("hidden");
         document.getElementById("revealTitleBelow").classList.remove("hidden");
         document.getElementById("revealedContent").classList.remove("hidden");
+        document.getElementById("sillyFootnote").classList.remove("hidden");
       } else {
         audioIndex = (audioIndex + 1) % audioPlaylist.length;
         playAudioClip(audioIndex);
@@ -1546,6 +1591,7 @@
       document.getElementById("openBtn").classList.remove("hidden");
       document.getElementById("revealTitleBelow").classList.add("hidden");
       document.getElementById("revealedContent").classList.add("hidden");
+      document.getElementById("sillyFootnote").classList.add("hidden");
 
       // Reset lore shuffle state
       loreIndex = -1;
@@ -1564,6 +1610,24 @@
         e.preventDefault();
         handleGiftInteraction();
       }
+    });
+
+    // Clickable Asterisk Smooth Scroll + Highlight Flash
+    document.getElementById("asteriskLink").addEventListener("click", function (e) {
+      e.preventDefault();
+      const footnote = document.getElementById("sillyFootnote");
+      if (!footnote) return;
+      footnote.scrollIntoView({ behavior: "smooth", block: "center" });
+      footnote.classList.remove("footnote-flash");
+      void footnote.offsetWidth;
+      footnote.classList.add("footnote-flash");
+      setTimeout(function () {
+        footnote.classList.remove("footnote-flash");
+      }, 2200);
+
+      trackGaEvent("asterisk_footnote_click", {
+        event_category: "engagement"
+      });
     });
 
     // Lore Shuffle Button Handler (Single Lore Paragraph + "Why Else?")
