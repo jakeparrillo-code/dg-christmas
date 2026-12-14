@@ -619,7 +619,10 @@
 
     /* 16-Bit Beveled Arcade Buttons */
     .btn-16 {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       font-family: 'Press Start 2P', monospace;
       font-size: clamp(11px, 2.5vw, 13px);
       line-height: 1.45;
@@ -689,6 +692,47 @@
         inset 3px 3px 0 rgba(255, 255, 255, 0.55),
         inset -3px -3px 0 rgba(13, 82, 43, 0.45),
         0 8px 0 var(--ink);
+    }
+
+    /* Always Side-by-Side Social Buttons (Desktop + Mobile) */
+    .social-row {
+      display: flex;
+      flex-direction: row;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .btn-social {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 13px 10px;
+      font-size: clamp(9px, 2.5vw, 12px);
+      gap: 6px;
+    }
+
+    .social-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    @media (max-width: 480px) {
+      .social-row {
+        gap: 8px;
+      }
+
+      .btn-social {
+        padding: 11px 7px;
+        font-size: 8.5px;
+        line-height: 1.35;
+        gap: 5px;
+      }
+
+      .social-icon {
+        width: 15px;
+        height: 15px;
+      }
     }
 
     .hidden {
@@ -1224,27 +1268,35 @@
       <section class="card-16 red-accent">
         <h2 class="section-title">📣 Follow the Macho Movement</h2>
         <p class="meter-note">
-          Keep up with statue updates, Downers Grove events, and the push for 2027:
+          Track the bronze elbow drop before Naperville figures out how to spell "Macho":
         </p>
 
-        <div class="share-actions">
+        <div class="social-row">
           <a
-            class="btn-16"
+            class="btn-16 btn-social"
             href="https://www.instagram.com/machomonument/"
             target="_blank"
             rel="noopener noreferrer"
             onclick="trackGaEvent('social_click', { event_category: 'social', platform: 'instagram' });"
           >
-            📸 Follow on Instagram
+            <svg class="social-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+              <circle cx="12" cy="12" r="4.3" />
+              <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none" />
+            </svg>
+            <span>Instagram</span>
           </a>
           <a
-            class="btn-16 btn-green"
+            class="btn-16 btn-green btn-social"
             href="https://www.facebook.com/macho.monument.downers.grove/"
             target="_blank"
             rel="noopener noreferrer"
             onclick="trackGaEvent('social_click', { event_category: 'social', platform: 'facebook' });"
           >
-            👍 Follow on Facebook
+            <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M13.6 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.6v3.2h2.8V21h3.2z" />
+            </svg>
+            <span>Facebook</span>
           </a>
         </div>
       </section>
