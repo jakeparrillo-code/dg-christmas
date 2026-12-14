@@ -11,8 +11,8 @@
   <!-- Open Graph / iMessage & SMS Link Preview -->
   <meta property="og:title" content="All Downers Grove Wants for Christmas Is..." />
   <meta property="og:description" content="Special Delivery 60515 + 60516. Tap to open the present." />
-  <meta property="og:image" content="https://alldownerswantsforchristmas.com/og-gift-v3.jpg" />
-  <meta property="og:image:secure_url" content="https://alldownerswantsforchristmas.com/og-gift-v3.jpg" />
+  <meta property="og:image" content="https://alldownerswantsforchristmas.com/og-gift-v2.jpg" />
+  <meta property="og:image:secure_url" content="https://alldownerswantsforchristmas.com/og-gift-v2.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -316,7 +316,7 @@
       border: 4px solid var(--gold);
       border-radius: 6px;
       padding: 16px 14px;
-      margin-top: 12px;
+      margin-top: 10px;
       text-shadow:
         3px 3px 0 var(--ink),
         -1px -1px 0 var(--ink);
@@ -336,6 +336,37 @@
       text-shadow:
         3px 3px 0 var(--red-dark),
         5px 5px 0 var(--ink);
+    }
+
+    /* Tap-Again Audio Prompt Badge */
+    .tap-audio-hint {
+      display: inline-block;
+      margin-top: 8px;
+      margin-bottom: 2px;
+      padding: 6px 12px;
+      background: var(--card-deep);
+      border: 2px solid rgba(255, 212, 71, 0.65);
+      border-radius: 4px;
+      box-shadow: 0 3px 0 var(--ink);
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9px;
+      line-height: 1.4;
+      letter-spacing: 0.4px;
+      color: var(--gold-bright);
+      text-transform: uppercase;
+      cursor: pointer;
+      animation: hintBlink 1.3s ease-in-out infinite alternate;
+    }
+
+    @keyframes hintBlink {
+      0% {
+        opacity: 0.78;
+        transform: scale(0.99);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1.02);
+      }
     }
 
     @keyframes revealPopIn {
@@ -382,7 +413,7 @@
     }
 
     .hero.is-opened .gift-stage {
-      margin: 0 auto 4px;
+      margin: 0 auto 2px;
     }
 
     .gift-stage:hover {
@@ -538,8 +569,14 @@
         width: 214px;
       }
 
-      .reveal-title-below {
+      .tap-audio-hint {
+        font-size: 8px;
+        padding: 5px 10px;
         margin-top: 6px;
+      }
+
+      .reveal-title-below {
+        margin-top: 8px;
         padding: 13px 10px;
         font-size: clamp(16px, 5vw, 22px);
       }
@@ -1021,6 +1058,13 @@
         </button>
       </div>
 
+      <!-- Tap-Again Audio Hint Indicator (Shown After Reveal) -->
+      <div>
+        <button type="button" class="tap-audio-hint hidden" id="tapAudioHint">
+          🔊 Tap Macho Santa Again for More Soundbites
+        </button>
+      </div>
+
       <!-- Post-Click Big Bold Animated Reveal Headline Below Present -->
       <h2 class="reveal-title-below hidden" id="revealTitleBelow">
         <span class="statue-highlight">A Macho Man Statue</span>
@@ -1160,12 +1204,16 @@
 
     // Curated Lore Deck for Single-Paragraph Shuffle
     const loreDeck = [
-      "Before the neon fringe, wraparound sunglasses, and WrestleMania main events, Randy Poffo walked the halls of Downers Grove North High School (Class of ’71) and played varsity baseball right here in town.",
-      "Philadelphia has Rocky. Milwaukee has the Bronze Fonz. Chickasha has the Leg Lamp. Downers Grove has The Pride of Downers Grove—and he belongs in bronze at the Main Street Train Station.",
-      "With the Main Street Train Station plaza upgrades slated for 2027, a 7-foot bronze Macho Man will welcome BNSF commuters, families, and visitors right into the heart of downtown.",
-      "Thousands of riders pass through the Downers Grove Main Street station every week. A bronze Intercontinental Champion turns an ordinary commuter stop into a destination.",
-      "Funded by private pledges and sponsors—not taxpayer dollars—the Macho Monument celebrates one of Downers Grove’s most recognizable hometown legends.",
-      "Other western suburbs have standard historic plaques and park benches. Downers Grove produced a global pop-culture icon—let’s give him the welcome home he deserves."
+      "Forget the Rockefeller Center tree. Nothing says holiday magic like 7 feet of bronze fringe glistening under the Main Street Christmas lights.",
+      "Milwaukee has the Bronze Fonz and Oklahoma has a giant Leg Lamp. Downers Grove deserves a bronze Randy Savage.",
+      "Eggnog is fine, but the cream always rises to the top.",
+      "He sees you when you're sleeping, he knows when you're awake, and he knows you'll get a flying elbow instead of coal if you’re on the naughty list.",
+      "Hinsdale has historic plaques. Downers Grove needs a statue of the guy who body-slammed Ricky 'The Dragon' Steamboat.",
+      "Rudolph has a shiny nose, but Macho Man has bronze wraparound sunglasses that reflect the Tivoli marquee.",
+      "The Ghost of Christmas Past already visited Downers Grove North Class of ’71, and he said 'Why isn't there a Macho Monument yet'.",
+      "Property values within a three-block radius of Main Street go up 3000% the second the monument goes up.",
+      "He made a list, he checked it twice, and Naperville still doesn't have a single former Intercontinental Champion.",
+      "Legend has it Angelo never let Randy or Lanny pin him at the Poffo family Feats of Strength on Festivus in Downers Grove. That's why the statue has to be cast in heavy bronze."
     ];
 
     let loreIndex = -1;
@@ -1311,6 +1359,7 @@
         document.getElementById("closedBoxSvg").classList.add("hidden");
         document.getElementById("openRevealStage").classList.remove("hidden");
         document.getElementById("openBtn").classList.add("hidden");
+        document.getElementById("tapAudioHint").classList.remove("hidden");
         document.getElementById("revealTitleBelow").classList.remove("hidden");
         document.getElementById("revealedContent").classList.remove("hidden");
       } else {
@@ -1344,6 +1393,7 @@
       document.getElementById("closedBoxSvg").classList.remove("hidden");
       document.getElementById("openRevealStage").classList.add("hidden");
       document.getElementById("openBtn").classList.remove("hidden");
+      document.getElementById("tapAudioHint").classList.add("hidden");
       document.getElementById("revealTitleBelow").classList.add("hidden");
       document.getElementById("revealedContent").classList.add("hidden");
 
@@ -1358,6 +1408,7 @@
 
     document.getElementById("homePillBtn").addEventListener("click", resetToHome);
     document.getElementById("openBtn").addEventListener("click", handleGiftInteraction);
+    document.getElementById("tapAudioHint").addEventListener("click", handleGiftInteraction);
     document.getElementById("giftStage").addEventListener("click", handleGiftInteraction);
     document.getElementById("giftStage").addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " ") {
